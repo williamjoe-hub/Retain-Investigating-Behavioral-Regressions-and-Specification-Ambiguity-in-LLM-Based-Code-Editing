@@ -1,0 +1,7 @@
+# Preserve the exact bytes of distributed artifacts and the static site.
+*.zip binary
+*.sha256 -text
+docs/** -text
+README.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

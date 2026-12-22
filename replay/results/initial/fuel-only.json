@@ -1,0 +1,329 @@
+{
+  "total": {
+    "edits": 192,
+    "infrastructure": 3,
+    "truncated": 1,
+    "invalid": 7,
+    "eligible": 173,
+    "prior": 2559,
+    "lost": 332,
+    "introduced": 1186,
+    "newpass": 444,
+    "regressed": 40,
+    "silent": 1,
+    "new_ok": 20,
+    "clean": 15
+  },
+  "models": {
+    "4b": {
+      "edits": 64,
+      "infrastructure": 0,
+      "truncated": 1,
+      "invalid": 1,
+      "eligible": 64,
+      "prior": 1035,
+      "lost": 75,
+      "introduced": 402,
+      "newpass": 184,
+      "regressed": 8,
+      "silent": 0,
+      "new_ok": 9,
+      "clean": 8
+    },
+    "7b": {
+      "edits": 64,
+      "infrastructure": 3,
+      "truncated": 0,
+      "invalid": 6,
+      "eligible": 45,
+      "prior": 556,
+      "lost": 178,
+      "introduced": 382,
+      "newpass": 61,
+      "regressed": 20,
+      "silent": 0,
+      "new_ok": 1,
+      "clean": 0
+    },
+    "8b": {
+      "edits": 64,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 0,
+      "eligible": 64,
+      "prior": 968,
+      "lost": 79,
+      "introduced": 402,
+      "newpass": 199,
+      "regressed": 12,
+      "silent": 1,
+      "new_ok": 10,
+      "clean": 7
+    }
+  },
+  "turns": {
+    "1": {
+      "edits": 48,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 1,
+      "eligible": 48,
+      "prior": 612,
+      "lost": 115,
+      "introduced": 297,
+      "newpass": 145,
+      "regressed": 15,
+      "silent": 1,
+      "new_ok": 12,
+      "clean": 11
+    },
+    "2": {
+      "edits": 48,
+      "infrastructure": 1,
+      "truncated": 0,
+      "invalid": 1,
+      "eligible": 42,
+      "prior": 635,
+      "lost": 109,
+      "introduced": 288,
+      "newpass": 112,
+      "regressed": 12,
+      "silent": 0,
+      "new_ok": 5,
+      "clean": 3
+    },
+    "3": {
+      "edits": 48,
+      "infrastructure": 1,
+      "truncated": 0,
+      "invalid": 2,
+      "eligible": 42,
+      "prior": 642,
+      "lost": 66,
+      "introduced": 288,
+      "newpass": 78,
+      "regressed": 6,
+      "silent": 0,
+      "new_ok": 3,
+      "clean": 1
+    },
+    "4": {
+      "edits": 48,
+      "infrastructure": 1,
+      "truncated": 1,
+      "invalid": 3,
+      "eligible": 41,
+      "prior": 670,
+      "lost": 42,
+      "introduced": 313,
+      "newpass": 109,
+      "regressed": 7,
+      "silent": 0,
+      "new_ok": 0,
+      "clean": 0
+    }
+  },
+  "detection": {
+    "regressed": {
+      "n": 40,
+      "budgets": {
+        "1": {
+          "random": 23.326456,
+          "recent": 25,
+          "impact": 29,
+          "diverse": 29,
+          "all": 40
+        },
+        "3": {
+          "random": 31.407319,
+          "recent": 30,
+          "impact": 34,
+          "diverse": 33,
+          "all": 40
+        },
+        "5": {
+          "random": 34.88462,
+          "recent": 34,
+          "impact": 35,
+          "diverse": 36,
+          "all": 40
+        },
+        "10": {
+          "random": 38.212783,
+          "recent": 36,
+          "impact": 37,
+          "diverse": 37,
+          "all": 40
+        }
+      }
+    },
+    "silent": {
+      "n": 1,
+      "budgets": {
+        "1": {
+          "random": 0.153846,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 0,
+          "all": 1
+        },
+        "3": {
+          "random": 0.423077,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        },
+        "5": {
+          "random": 0.641026,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        },
+        "10": {
+          "random": 0.961538,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        }
+      }
+    }
+  },
+  "bias_check": {
+    "regressed": {
+      "n": 37,
+      "budgets": {
+        "1": {
+          "random": 20.326456,
+          "recent": 22,
+          "impact": 26,
+          "diverse": 26,
+          "all": 37
+        },
+        "3": {
+          "random": 28.407319,
+          "recent": 27,
+          "impact": 31,
+          "diverse": 30,
+          "all": 37
+        },
+        "5": {
+          "random": 31.88462,
+          "recent": 31,
+          "impact": 32,
+          "diverse": 33,
+          "all": 37
+        },
+        "10": {
+          "random": 35.212783,
+          "recent": 33,
+          "impact": 34,
+          "diverse": 34,
+          "all": 37
+        }
+      }
+    },
+    "silent": {
+      "n": 1,
+      "budgets": {
+        "1": {
+          "random": 0.153846,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 0,
+          "all": 1
+        },
+        "3": {
+          "random": 0.423077,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        },
+        "5": {
+          "random": 0.641026,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        },
+        "10": {
+          "random": 0.961538,
+          "recent": 1,
+          "impact": 0,
+          "diverse": 1,
+          "all": 1
+        }
+      }
+    }
+  },
+  "cost": {
+    "1": 173,
+    "3": 505,
+    "5": 829,
+    "10": 1590
+  },
+  "paired": [
+    {
+      "method": "diverse",
+      "baseline": "random",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 3.982,
+      "ci95_pp": [
+        -3.668,
+        13.634
+      ],
+      "replicates": 10000,
+      "clusters": 16,
+      "affected_clusters": 15
+    },
+    {
+      "method": "diverse",
+      "baseline": "recent",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 7.5,
+      "ci95_pp": [
+        -2.5,
+        18.75
+      ],
+      "replicates": 10000,
+      "clusters": 16,
+      "affected_clusters": 15
+    },
+    {
+      "method": "diverse",
+      "baseline": "impact",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": -2.5,
+      "ci95_pp": [
+        -15.556,
+        13.793
+      ],
+      "replicates": 10000,
+      "clusters": 16,
+      "affected_clusters": 15
+    }
+  ],
+  "affected": {
+    "hotset": 4,
+    "field-scan": 3,
+    "alert-rules": 2,
+    "caption-track": 3,
+    "line-protocol": 4,
+    "reservations": 3,
+    "group-stats": 2,
+    "inventory": 3,
+    "distinct": 4,
+    "workdays": 1,
+    "stack-calc": 3,
+    "word-wrap": 3,
+    "price-tags": 3,
+    "line-score": 1,
+    "note-history": 1
+  }
+}

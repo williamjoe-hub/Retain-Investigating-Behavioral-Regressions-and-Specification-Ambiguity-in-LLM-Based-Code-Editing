@@ -1,0 +1,97 @@
+{
+  "pairs": 126,
+  "valid": 126,
+  "tasks": 35,
+  "restored": {
+    "generic": 14,
+    "concrete": 33,
+    "concrete_only": 24,
+    "generic_only": 5,
+    "ties": 97,
+    "delta_pp": 15.079,
+    "ci95_pp": [
+      1.852,
+      29.333
+    ]
+  },
+  "target": {
+    "generic": 18,
+    "concrete": 39,
+    "concrete_only": 29,
+    "generic_only": 8,
+    "ties": 89,
+    "delta_pp": 16.667,
+    "ci95_pp": [
+      3.81,
+      30.07
+    ]
+  },
+  "clean": {
+    "generic": 10,
+    "concrete": 14,
+    "concrete_only": 7,
+    "generic_only": 3,
+    "ties": 116,
+    "delta_pp": 3.175,
+    "ci95_pp": [
+      -3.125,
+      10.667
+    ]
+  },
+  "partial": {
+    "generic": 4,
+    "concrete": 6,
+    "concrete_only": 6,
+    "generic_only": 4,
+    "ties": 116,
+    "delta_pp": 1.587,
+    "ci95_pp": [
+      -3.39,
+      6.557
+    ]
+  },
+  "collateral": {
+    "generic": 13,
+    "concrete": 13,
+    "concrete_only": 8,
+    "generic_only": 8,
+    "ties": 110,
+    "delta_pp": 0.0,
+    "ci95_pp": [
+      -6.061,
+      5.645
+    ]
+  },
+  "by_model": {
+    "14b": {
+      "n": 15,
+      "generic": 1,
+      "concrete": 6
+    },
+    "4b": {
+      "n": 19,
+      "generic": 1,
+      "concrete": 5
+    },
+    "7b": {
+      "n": 34,
+      "generic": 1,
+      "concrete": 3
+    },
+    "8b": {
+      "n": 20,
+      "generic": 6,
+      "concrete": 10
+    },
+    "9b": {
+      "n": 19,
+      "generic": 5,
+      "concrete": 7
+    },
+    "phi": {
+      "n": 19,
+      "generic": 0,
+      "concrete": 2
+    }
+  }
+}

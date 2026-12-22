@@ -1,0 +1,542 @@
+[
+  {
+    "task": "t2-weave",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "t2-run-code",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "t2-checklist",
+    "family": "mapping",
+    "new": 6,
+    "intended_passed": 2,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "t2-nesting",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 4,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "t2-insert-mark",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-spin",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 1,
+    "alternative_passed": 3,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-mismatches",
+    "family": "index",
+    "new": 7,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-columns",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-abbreviate",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 1,
+    "alternative_passed": 4,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-sentence",
+    "family": "boundary",
+    "new": 8,
+    "intended_passed": 5,
+    "alternative_passed": 2,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-nearby",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 4,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-indent",
+    "family": "boundary",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": 4,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-substitute",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-setting",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-couples",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "t2-badges",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 6,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "t2-frequent",
+    "family": "tie",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": 7,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "t2-headline",
+    "family": "tie",
+    "new": 7,
+    "intended_passed": 0,
+    "alternative_passed": 7,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "t2-spelling",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 2,
+    "alternative_passed": 6,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "t2-fragment",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 6,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "n2-changes",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "n2-polynomial",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "n2-stairs",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 1,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "n2-wet-spells",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "n2-ledger",
+    "family": "index",
+    "new": 8,
+    "intended_passed": 3,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-trip",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 2,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-histogram",
+    "family": "index",
+    "new": 7,
+    "intended_passed": 1,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-deal",
+    "family": "index",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-sessions",
+    "family": "boundary",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-polls",
+    "family": "boundary",
+    "new": 7,
+    "intended_passed": 6,
+    "alternative_passed": 2,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-freight",
+    "family": "boundary",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": 4,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-drawdown",
+    "family": "boundary",
+    "new": 7,
+    "intended_passed": 1,
+    "alternative_passed": 3,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-batch-middle",
+    "family": "missing",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": 5,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-basket",
+    "family": "missing",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": 2,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-carry",
+    "family": "missing",
+    "new": 7,
+    "intended_passed": 3,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-smallest-gap",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 1,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-factor",
+    "family": "tie",
+    "new": 7,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-window-sum",
+    "family": "tie",
+    "new": 7,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-quantize",
+    "family": "tie",
+    "new": 7,
+    "intended_passed": 5,
+    "alternative_passed": 1,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "n2-shares",
+    "family": "tie",
+    "new": 8,
+    "intended_passed": 2,
+    "alternative_passed": 2,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-flood",
+    "family": "mapping",
+    "new": 6,
+    "intended_passed": 1,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "e2-pulse",
+    "family": "mapping",
+    "new": 7,
+    "intended_passed": 2,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "e2-stencil",
+    "family": "mapping",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "e2-gravity",
+    "family": "mapping",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": null,
+    "intended_clean": false,
+    "alternative_clean": null
+  },
+  {
+    "task": "e2-gate",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 3,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-circle",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 2,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-banner",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 1,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-mail",
+    "family": "index",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-turns",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 4,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-admission",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 3,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-mines",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 5,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-parcels",
+    "family": "boundary",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 3,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-drums",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-meter",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-relay",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-fares",
+    "family": "missing",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 0,
+    "intended_clean": false,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-duels",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 6,
+    "alternative_passed": 0,
+    "intended_clean": true,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-desks",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 6,
+    "alternative_passed": 0,
+    "intended_clean": true,
+    "alternative_clean": false
+  },
+  {
+    "task": "e2-merge",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 0,
+    "alternative_passed": 6,
+    "intended_clean": false,
+    "alternative_clean": true
+  },
+  {
+    "task": "e2-descent",
+    "family": "tie",
+    "new": 6,
+    "intended_passed": 6,
+    "alternative_passed": 0,
+    "intended_clean": true,
+    "alternative_clean": false
+  }
+]

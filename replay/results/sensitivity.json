@@ -1,0 +1,274 @@
+{
+  "dotted": [
+    "cross-table",
+    "line-score",
+    "network-distance",
+    "peak-indices",
+    "pixel-stamps",
+    "sight-lines"
+  ],
+  "all": {
+    "total": {
+      "edits": 960,
+      "infrastructure": 0,
+      "truncated": 2,
+      "invalid": 28,
+      "eligible": 901,
+      "capped_checks": 72,
+      "capped_pairs": 9,
+      "prior": 14168,
+      "lost": 1446,
+      "introduced": 6126,
+      "newpass": 2844,
+      "regressed": 167,
+      "silent": 11,
+      "new_ok": 210,
+      "clean": 173
+    },
+    "at3": {
+      "random": 134.720979,
+      "recent": 121,
+      "impact": 142,
+      "diverse": 137,
+      "all": 167
+    },
+    "vs_random": {
+      "method": "diverse",
+      "baseline": "random",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 1.365,
+      "ci95_pp": [
+        -3.904,
+        7.085
+      ],
+      "replicates": 10000,
+      "clusters": 40,
+      "affected_clusters": 37
+    }
+  },
+  "no_dotted_tasks": {
+    "total": {
+      "edits": 816,
+      "infrastructure": 0,
+      "truncated": 2,
+      "invalid": 23,
+      "eligible": 773,
+      "capped_checks": 72,
+      "capped_pairs": 9,
+      "prior": 12426,
+      "lost": 1154,
+      "introduced": 5238,
+      "newpass": 2501,
+      "regressed": 133,
+      "silent": 8,
+      "new_ok": 174,
+      "clean": 147
+    },
+    "at3": {
+      "random": 104.491523,
+      "recent": 93,
+      "impact": 111,
+      "diverse": 106,
+      "all": 133
+    },
+    "vs_random": {
+      "method": "diverse",
+      "baseline": "random",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 1.134,
+      "ci95_pp": [
+        -5.333,
+        7.654
+      ],
+      "replicates": 10000,
+      "clusters": 34,
+      "affected_clusters": 31
+    }
+  },
+  "single_loss": {
+    "total": {
+      "edits": 20,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 0,
+      "eligible": 20,
+      "capped_checks": 2,
+      "capped_pairs": 1,
+      "prior": 251,
+      "lost": 20,
+      "introduced": 127,
+      "newpass": 53,
+      "regressed": 20,
+      "silent": 1,
+      "new_ok": 1,
+      "clean": 0
+    },
+    "at3": {
+      "random": 6.040856,
+      "recent": 7,
+      "impact": 9,
+      "diverse": 9,
+      "all": 20
+    }
+  },
+  "multiple_loss": {
+    "total": {
+      "edits": 147,
+      "infrastructure": 0,
+      "truncated": 2,
+      "invalid": 10,
+      "eligible": 147,
+      "capped_checks": 26,
+      "capped_pairs": 2,
+      "prior": 2213,
+      "lost": 1426,
+      "introduced": 927,
+      "newpass": 256,
+      "regressed": 147,
+      "silent": 10,
+      "new_ok": 10,
+      "clean": 0
+    },
+    "at3": {
+      "random": 128.680123,
+      "recent": 114,
+      "impact": 133,
+      "diverse": 128,
+      "all": 147
+    }
+  },
+  "partial_loss": {
+    "total": {
+      "edits": 133,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 0,
+      "eligible": 133,
+      "capped_checks": 28,
+      "capped_pairs": 3,
+      "prior": 2071,
+      "lost": 1053,
+      "introduced": 839,
+      "newpass": 308,
+      "regressed": 133,
+      "silent": 11,
+      "new_ok": 11,
+      "clean": 0
+    },
+    "at3": {
+      "random": 100.720979,
+      "recent": 87,
+      "impact": 108,
+      "diverse": 103,
+      "all": 133
+    },
+    "vs_random": {
+      "method": "diverse",
+      "baseline": "random",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 1.714,
+      "ci95_pp": [
+        -5.014,
+        8.648
+      ],
+      "replicates": 10000,
+      "clusters": 35,
+      "affected_clusters": 35
+    }
+  },
+  "complete_loss": {
+    "total": {
+      "edits": 34,
+      "infrastructure": 0,
+      "truncated": 2,
+      "invalid": 10,
+      "eligible": 34,
+      "capped_checks": 0,
+      "capped_pairs": 0,
+      "prior": 393,
+      "lost": 393,
+      "introduced": 215,
+      "newpass": 1,
+      "regressed": 34,
+      "silent": 0,
+      "new_ok": 0,
+      "clean": 0
+    },
+    "at3": {
+      "random": 34.0,
+      "recent": 34,
+      "impact": 34,
+      "diverse": 34,
+      "all": 34
+    }
+  },
+  "strict": {
+    "total": {
+      "edits": 922,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 0,
+      "eligible": 881,
+      "capped_checks": 0,
+      "capped_pairs": 0,
+      "prior": 13876,
+      "lost": 1250,
+      "introduced": 5877,
+      "newpass": 2830,
+      "regressed": 153,
+      "silent": 11,
+      "new_ok": 210,
+      "clean": 173
+    },
+    "at3": {
+      "random": 121.61558,
+      "recent": 109,
+      "impact": 129,
+      "diverse": 125,
+      "all": 153
+    },
+    "vs_random": {
+      "method": "diverse",
+      "baseline": "random",
+      "budget": 3,
+      "condition": "regressed",
+      "delta_pp": 2.212,
+      "ci95_pp": [
+        -3.427,
+        8.596
+      ],
+      "replicates": 10000,
+      "clusters": 40,
+      "affected_clusters": 36
+    }
+  },
+  "new_green": {
+    "total": {
+      "edits": 210,
+      "infrastructure": 0,
+      "truncated": 0,
+      "invalid": 0,
+      "eligible": 210,
+      "capped_checks": 0,
+      "capped_pairs": 0,
+      "prior": 3873,
+      "lost": 87,
+      "introduced": 1307,
+      "newpass": 1307,
+      "regressed": 11,
+      "silent": 11,
+      "new_ok": 210,
+      "clean": 173
+    },
+    "at3": {
+      "random": 7.705107,
+      "recent": 8,
+      "impact": 7,
+      "diverse": 9,
+      "all": 11
+    }
+  }
+}

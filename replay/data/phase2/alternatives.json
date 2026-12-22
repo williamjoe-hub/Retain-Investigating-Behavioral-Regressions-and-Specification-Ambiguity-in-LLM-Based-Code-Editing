@@ -1,0 +1,1536 @@
+{
+  "t2-insert-mark": {
+    "convention": "Interpret the insertion position as a zero-based character index.",
+    "expected": [
+      "a*b",
+      "h>>ello",
+      " ! x",
+      "ab+c",
+      "sn--ow",
+      "spri ng"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-spin": {
+    "convention": "Include the element at the zero-based end index in the rotating prefix.",
+    "expected": [
+      [
+        5,
+        4
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        7,
+        2,
+        3
+      ],
+      [
+        0,
+        4,
+        2,
+        1
+      ],
+      [
+        7,
+        6,
+        9,
+        8,
+        5
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-mismatches": {
+    "convention": "Report one-based positions of unequal characters.",
+    "expected": [
+      [
+        1
+      ],
+      [
+        4
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      []
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  "t2-columns": {
+    "convention": "Select columns by zero-based column index.",
+    "expected": [
+      [
+        "b"
+      ],
+      [
+        "b",
+        "d"
+      ],
+      [
+        "z|y"
+      ],
+      [
+        "x|"
+      ],
+      [
+        "q|q|r"
+      ],
+      [
+        "",
+        ""
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "t2-abbreviate": {
+    "convention": "Only replace words strictly longer than the cutoff.",
+    "expected": [
+      "cat",
+      "a cat ~",
+      "xy x y",
+      "123 12",
+      "a BCd",
+      "ice ~"
+    ],
+    "differing": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-sentence": {
+    "convention": "An uppercase count equal to the cutoff also triggers an exclamation mark.",
+    "expected": [
+      "AaB!",
+      "ABc de!",
+      "aBc.",
+      "GO NOW!",
+      "Ab C D!",
+      "lower!",
+      "Hey!",
+      ""
+    ],
+    "differing": [
+      1,
+      2,
+      6
+    ]
+  },
+  "t2-nearby": {
+    "convention": "Require strictly fewer intervening words than the gap cutoff.",
+    "expected": [
+      1,
+      0,
+      0,
+      2,
+      0,
+      2
+    ],
+    "differing": [
+      2,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-indent": {
+    "convention": "Only mark lines with strictly more leading spaces than depth.",
+    "expected": [
+      [
+        "x"
+      ],
+      [
+        "> x"
+      ],
+      [
+        "x"
+      ],
+      [
+        "x",
+        "y",
+        "> z"
+      ],
+      [
+        "",
+        "",
+        ""
+      ],
+      [
+        "a",
+        "b ",
+        "> "
+      ],
+      [
+        "A b"
+      ]
+    ],
+    "differing": [
+      1,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-substitute": {
+    "convention": "Use an empty output string for an unresolved placeholder.",
+    "expected": [
+      [
+        ""
+      ],
+      [
+        "1",
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        "",
+        "x",
+        ""
+      ],
+      [
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "ok"
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-setting": {
+    "convention": "Treat a missing equals sign like a trailing equals sign with an empty value.",
+    "expected": [
+      [
+        [
+          "name",
+          ""
+        ]
+      ],
+      [
+        [
+          "",
+          ""
+        ]
+      ],
+      [
+        [
+          " a ",
+          ""
+        ]
+      ],
+      [
+        [
+          "x",
+          ""
+        ],
+        [
+          "x",
+          ""
+        ]
+      ],
+      [
+        [
+          "A",
+          ""
+        ],
+        [
+          "B",
+          ""
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        [
+          "token",
+          ""
+        ],
+        [
+          "token",
+          ""
+        ],
+        [
+          "",
+          "x"
+        ]
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-couples": {
+    "convention": "Pad the last unpaired string with an empty string.",
+    "expected": [
+      [
+        [
+          "a",
+          ""
+        ]
+      ],
+      [
+        [
+          "",
+          ""
+        ]
+      ],
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          ""
+        ]
+      ],
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          ""
+        ]
+      ],
+      [
+        [
+          "",
+          " "
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-badges": {
+    "convention": "Use a blank badge for an empty alias, retaining the person's position.",
+    "expected": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        "",
+        "x"
+      ],
+      [
+        "y",
+        ""
+      ],
+      [
+        "",
+        ""
+      ],
+      [
+        " ",
+        ""
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "t2-frequent": {
+    "convention": "Break frequency ties by lexicographically smallest letter in Python string order.",
+    "expected": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "A",
+      "a",
+      "B"
+    ],
+    "differing": [
+      1,
+      3,
+      5,
+      6,
+      7
+    ]
+  },
+  "t2-headline": {
+    "convention": "Prefer the earliest word among the longest words.",
+    "expected": [
+      "red",
+      "cat",
+      "xx",
+      "bc",
+      "hi",
+      "b",
+      "abc"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "t2-spelling": {
+    "convention": "Prefer the first minimum-cost word in the supplied list.",
+    "expected": [
+      "c",
+      "ha",
+      "cut",
+      "zx",
+      "Ho",
+      "z"
+    ],
+    "differing": [
+      1,
+      3,
+      4,
+      6
+    ]
+  },
+  "t2-fragment": {
+    "convention": "Prefer the longest common substring starting earliest in the right string.",
+    "expected": [
+      "b",
+      "cd",
+      "b",
+      "cat",
+      "Y",
+      "34"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "n2-ledger": {
+    "convention": "Interpret a supplied start as a zero-based offset into the transactions.",
+    "expected": [
+      [],
+      [
+        4,
+        3
+      ],
+      [],
+      [
+        0
+      ],
+      [],
+      [],
+      [
+        3
+      ],
+      []
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "n2-trip": {
+    "convention": "Treat b as the exclusive stop of the zero-based slice.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "n2-histogram": {
+    "convention": "Label the lowest bin 1 and number the remaining bins consecutively.",
+    "expected": [
+      [
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      [],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ]
+  },
+  "n2-deal": {
+    "convention": "Number players from zero in their original order when interpreting start.",
+    "expected": [
+      [
+        0,
+        3,
+        6
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        5,
+        0,
+        2
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        2,
+        1,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "n2-sessions": {
+    "convention": "Start a new session when the time gap reaches or exceeds the threshold.",
+    "expected": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      6
+    ]
+  },
+  "n2-polls": {
+    "convention": "Turnout must strictly exceed the quorum threshold.",
+    "expected": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        true
+      ],
+      [
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false
+      ],
+      []
+    ],
+    "differing": [
+      1,
+      2,
+      5,
+      6
+    ]
+  },
+  "n2-freight": {
+    "convention": "Apply the surcharge only above the weight threshold.",
+    "expected": [
+      4,
+      5,
+      11,
+      10,
+      19,
+      0,
+      8
+    ],
+    "differing": [
+      2,
+      4,
+      5,
+      7
+    ]
+  },
+  "n2-drawdown": {
+    "convention": "Report a fall when it reaches or exceeds the trigger.",
+    "expected": [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "differing": [
+      1,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "n2-batch-middle": {
+    "convention": "Substitute zero for a batch with no remaining measurements.",
+    "expected": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [],
+      [
+        0,
+        0
+      ],
+      [
+        3
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "n2-basket": {
+    "convention": "Use a nominal unit price of one for each product without a listed price.",
+    "expected": [
+      [
+        [
+          "a",
+          1
+        ]
+      ],
+      [
+        [
+          "a",
+          2
+        ],
+        [
+          "b",
+          3
+        ]
+      ],
+      [
+        [
+          "A",
+          1
+        ],
+        [
+          "a",
+          4
+        ]
+      ],
+      [
+        [
+          "b",
+          1
+        ],
+        [
+          "y",
+          1
+        ]
+      ],
+      [
+        [
+          "y",
+          2
+        ]
+      ],
+      [],
+      [
+        [
+          "a",
+          8
+        ]
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "n2-carry": {
+    "convention": "Initialize the carry value to zero before the first actual reading.",
+    "expected": [
+      [
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        -1,
+        -1
+      ],
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [],
+      [
+        0,
+        2,
+        2,
+        3,
+        3
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      7
+    ]
+  },
+  "n2-smallest-gap": {
+    "convention": "Use -1 as the missing marker because every valid difference is nonnegative.",
+    "expected": [
+      -1,
+      -1,
+      -1,
+      2,
+      1,
+      2
+    ],
+    "differing": [
+      1,
+      2,
+      3
+    ]
+  },
+  "n2-factor": {
+    "convention": "When two layouts tie for the smallest column difference, choose fewer columns.",
+    "expected": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        10,
+        1
+      ]
+    ],
+    "differing": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "n2-window-sum": {
+    "convention": "Choose the earliest window attaining the optimum.",
+    "expected": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        -3,
+        1
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ]
+  },
+  "n2-quantize": {
+    "convention": "On a halfway tie choose the larger grid value, rounding toward positive infinity.",
+    "expected": [
+      [
+        2
+      ],
+      [
+        0
+      ],
+      [
+        8,
+        -4
+      ],
+      [
+        10,
+        20,
+        30
+      ],
+      [
+        0,
+        3,
+        3
+      ],
+      [
+        -10,
+        -10,
+        -5,
+        0
+      ],
+      []
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "n2-shares": {
+    "convention": "Resolve equal fractional remainders in favor of later input positions first.",
+    "expected": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "e2-gate": {
+    "convention": "Process the event at end as the last included event.",
+    "expected": [
+      "b",
+      "a",
+      "",
+      "ab",
+      "y",
+      "b"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-circle": {
+    "convention": "Use zero-based positions for the initial player.",
+    "expected": [
+      "b",
+      "c",
+      "b",
+      "c",
+      "q",
+      "d"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-banner": {
+    "convention": "The upper row index hi is exclusive, as in a Python slice.",
+    "expected": [
+      [
+        "abc",
+        "def",
+        "ghi"
+      ],
+      [
+        "abcd",
+        "efgh"
+      ],
+      [
+        "bca",
+        "def",
+        "ghi"
+      ],
+      [
+        "cdab",
+        "efgh"
+      ],
+      [
+        "abc",
+        "fde",
+        "ghi"
+      ],
+      [
+        "abc",
+        "efd",
+        "ghi"
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-mail": {
+    "convention": "Number days starting at one.",
+    "expected": [
+      0,
+      1,
+      2,
+      4,
+      1,
+      0
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-turns": {
+    "convention": "Retain only differences strictly larger in magnitude than the threshold.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "differing": [
+      1,
+      2,
+      4,
+      6
+    ]
+  },
+  "e2-admission": {
+    "convention": "Admit requests when the elapsed time equals the cooldown.",
+    "expected": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        0,
+        2,
+        5,
+        8
+      ],
+      [
+        1,
+        4,
+        6
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-mines": {
+    "convention": "A mine must be strictly closer than the radius to count.",
+    "expected": [
+      1,
+      2,
+      2,
+      5,
+      4,
+      2
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-parcels": {
+    "convention": "Allow a batch total equal to capacity.",
+    "expected": [
+      [
+        5
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5
+      ],
+      [
+        5,
+        4,
+        3
+      ],
+      [
+        5
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-drums": {
+    "convention": "Each omitted duration defaults to a single beat independently.",
+    "expected": [
+      "a",
+      "aab",
+      "aaabc",
+      "xxyz",
+      "abbbc",
+      "bbbbbaab"
+    ],
+    "differing": [
+      2,
+      3,
+      5,
+      6
+    ]
+  },
+  "e2-meter": {
+    "convention": "Treat every missing reading as a zero reading.",
+    "expected": [
+      0,
+      4,
+      4,
+      11,
+      5,
+      6
+    ],
+    "differing": [
+      2,
+      3,
+      4
+    ]
+  },
+  "e2-relay": {
+    "convention": "A missing destination sends the baton to the starting runner.",
+    "expected": [
+      "aa",
+      "aab",
+      "aba",
+      "abaa",
+      "aabac",
+      "aaxaya"
+    ],
+    "differing": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-fares": {
+    "convention": "Charge a flat one unit for each unlisted leg.",
+    "expected": [
+      1,
+      2,
+      2,
+      1,
+      6,
+      1
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-duels": {
+    "convention": "Award a tied round to A.",
+    "expected": [
+      "A",
+      "A",
+      "AA",
+      "BA",
+      "AAA",
+      "ABAA"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-desks": {
+    "convention": "Break a minimum-load tie by choosing the highest desk index.",
+    "expected": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        2
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-merge": {
+    "convention": "Emit A before B when the timestamps match.",
+    "expected": [
+      "AB",
+      "BAB",
+      "ABAB",
+      "AAB",
+      "ABBA",
+      "BAABAB"
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "e2-descent": {
+    "convention": "Choose the left child when both values are equal.",
+    "expected": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "differing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# Local environments, working data and human annotations
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+runs/
+scratch/
+node_modules/
+replay/research/review/*
+!replay/research/review/README.md
+replay/research/experiments/**/gemini-handoff.md
+*.log
+.DS_Store
+Thumbs.db

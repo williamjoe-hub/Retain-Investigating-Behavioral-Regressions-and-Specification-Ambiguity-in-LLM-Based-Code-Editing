@@ -1,0 +1,194 @@
+{
+  "blocks": {
+    "A": {
+      "answers": 882,
+      "prompt_tokens": 438201,
+      "completion_tokens": 241773,
+      "truncated": 9,
+      "by_model": {
+        "14b": {
+          "answers": 105,
+          "prompt_tokens": 51673,
+          "completion_tokens": 24410,
+          "truncated": 0
+        },
+        "4b": {
+          "answers": 133,
+          "prompt_tokens": 73796,
+          "completion_tokens": 36152,
+          "truncated": 5
+        },
+        "7b": {
+          "answers": 238,
+          "prompt_tokens": 120764,
+          "completion_tokens": 85895,
+          "truncated": 0
+        },
+        "8b": {
+          "answers": 140,
+          "prompt_tokens": 59827,
+          "completion_tokens": 27122,
+          "truncated": 1
+        },
+        "9b": {
+          "answers": 133,
+          "prompt_tokens": 74399,
+          "completion_tokens": 40908,
+          "truncated": 2
+        },
+        "phi": {
+          "answers": 133,
+          "prompt_tokens": 57742,
+          "completion_tokens": 27286,
+          "truncated": 1
+        }
+      },
+      "archive_sha256": "4ee741dce14e1c77a4e34f977d655d4a81a50043318f706f8b178afc875c4ec8"
+    },
+    "AX": {
+      "answers": 126,
+      "prompt_tokens": 62748,
+      "completion_tokens": 33205,
+      "truncated": 0,
+      "by_model": {
+        "14b": {
+          "answers": 15,
+          "prompt_tokens": 7379,
+          "completion_tokens": 3498,
+          "truncated": 0
+        },
+        "4b": {
+          "answers": 19,
+          "prompt_tokens": 10553,
+          "completion_tokens": 5145,
+          "truncated": 0
+        },
+        "7b": {
+          "answers": 34,
+          "prompt_tokens": 17321,
+          "completion_tokens": 11504,
+          "truncated": 0
+        },
+        "8b": {
+          "answers": 20,
+          "prompt_tokens": 8576,
+          "completion_tokens": 3788,
+          "truncated": 0
+        },
+        "9b": {
+          "answers": 19,
+          "prompt_tokens": 10667,
+          "completion_tokens": 5475,
+          "truncated": 0
+        },
+        "phi": {
+          "answers": 19,
+          "prompt_tokens": 8252,
+          "completion_tokens": 3795,
+          "truncated": 0
+        }
+      },
+      "archive_sha256": "e0764b00eef4dc0b42e0dde18295e50b48cfa84ee317ad547f5d3430722c800d"
+    },
+    "B": {
+      "answers": 1800,
+      "prompt_tokens": 536680,
+      "completion_tokens": 293442,
+      "truncated": 4,
+      "by_model": {
+        "14b": {
+          "answers": 300,
+          "prompt_tokens": 85617,
+          "completion_tokens": 39743,
+          "truncated": 2
+        },
+        "4b": {
+          "answers": 300,
+          "prompt_tokens": 92207,
+          "completion_tokens": 55054,
+          "truncated": 1
+        },
+        "7b": {
+          "answers": 300,
+          "prompt_tokens": 100049,
+          "completion_tokens": 75223,
+          "truncated": 0
+        },
+        "8b": {
+          "answers": 300,
+          "prompt_tokens": 85168,
+          "completion_tokens": 39353,
+          "truncated": 1
+        },
+        "9b": {
+          "answers": 300,
+          "prompt_tokens": 90738,
+          "completion_tokens": 44221,
+          "truncated": 0
+        },
+        "phi": {
+          "answers": 300,
+          "prompt_tokens": 82901,
+          "completion_tokens": 39848,
+          "truncated": 0
+        }
+      },
+      "archive_sha256": "9d6ae400d04d9f4d3e0d6cb3f1ddb28ef0743e65d71a8cd9089513bfe406d00a"
+    },
+    "C": {
+      "answers": 660,
+      "prompt_tokens": 237943,
+      "completion_tokens": 132373,
+      "truncated": 0,
+      "by_model": {
+        "14b": {
+          "answers": 60,
+          "prompt_tokens": 20878,
+          "completion_tokens": 6460,
+          "truncated": 0
+        },
+        "4b": {
+          "answers": 24,
+          "prompt_tokens": 8790,
+          "completion_tokens": 2354,
+          "truncated": 0
+        },
+        "7b": {
+          "answers": 348,
+          "prompt_tokens": 135455,
+          "completion_tokens": 98024,
+          "truncated": 0
+        },
+        "8b": {
+          "answers": 72,
+          "prompt_tokens": 21853,
+          "completion_tokens": 7436,
+          "truncated": 0
+        },
+        "9b": {
+          "answers": 36,
+          "prompt_tokens": 14823,
+          "completion_tokens": 5893,
+          "truncated": 0
+        },
+        "phi": {
+          "answers": 120,
+          "prompt_tokens": 36144,
+          "completion_tokens": 12206,
+          "truncated": 0
+        }
+      },
+      "archive_sha256": "40069f5a3a6621738512ac5ff97e88a7392afa38afe430d72de149eea290c830"
+    }
+  },
+  "phase2_new": 3468,
+  "phase1": 1428,
+  "reused": 378,
+  "cumulative": 4896,
+  "distinct_tasks": 100,
+  "new_completion_tokens": 700793,
+  "new_prompt_tokens": 1275572,
+  "protocol": "f0091d73deeab9ff465ab2586b49e8b7315f6fbcb621176779784c35268f5eb4",
+  "addendum": "94410231935ed9dc8f5ca7eb9c2a049dabce0b9bb6f8ee23cce64166be3f4766",
+  "suite": "11f433f49b3b4e0e610d9588edc0e1f63d8fc647f97af83e3a47d8797a03414e"
+}

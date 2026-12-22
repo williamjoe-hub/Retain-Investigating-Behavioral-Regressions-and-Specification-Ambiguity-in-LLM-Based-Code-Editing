@@ -1,0 +1,118 @@
+{
+  "exposed": {
+    "n": 27,
+    "tasks": 6,
+    "counts": {
+      "generic": 1,
+      "input_only": 4,
+      "concrete": 18,
+      "generic_dict": 15,
+      "concrete_dict": 18
+    },
+    "differences": {
+      "concrete_minus_generic": {
+        "delta_pp": 62.963,
+        "ci95_pp": [
+          35.714,
+          77.273
+        ],
+        "wins": 17,
+        "losses": 0,
+        "ties": 10
+      },
+      "generic_dict_minus_generic": {
+        "delta_pp": 51.852,
+        "ci95_pp": [
+          5.0,
+          72.727
+        ],
+        "wins": 15,
+        "losses": 1,
+        "ties": 11
+      },
+      "concrete_dict_minus_concrete": {
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -20.0,
+          7.143
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 25
+      },
+      "concrete_dict_minus_generic_dict": {
+        "delta_pp": 11.111,
+        "ci95_pp": [
+          3.125,
+          23.529
+        ],
+        "wins": 3,
+        "losses": 0,
+        "ties": 24
+      }
+    }
+  },
+  "unexposed": {
+    "n": 99,
+    "tasks": 30,
+    "counts": {
+      "generic": 13,
+      "input_only": 11,
+      "concrete": 15
+    },
+    "differences": {
+      "concrete_minus_generic": {
+        "delta_pp": 2.02,
+        "ci95_pp": [
+          -5.405,
+          9.709
+        ],
+        "wins": 7,
+        "losses": 5,
+        "ties": 87
+      }
+    }
+  },
+  "attribute_error": {
+    "n": 16,
+    "tasks": 4,
+    "counts": {
+      "generic": 0,
+      "input_only": 1,
+      "concrete": 15
+    },
+    "differences": {
+      "concrete_minus_generic": {
+        "delta_pp": 93.75,
+        "ci95_pp": [
+          62.5,
+          100.0
+        ],
+        "wins": 15,
+        "losses": 0,
+        "ties": 1
+      }
+    }
+  },
+  "other_failure": {
+    "n": 110,
+    "tasks": 35,
+    "counts": {
+      "generic": 14,
+      "input_only": 14,
+      "concrete": 18
+    },
+    "differences": {
+      "concrete_minus_generic": {
+        "delta_pp": 3.636,
+        "ci95_pp": [
+          -3.279,
+          11.321
+        ],
+        "wins": 9,
+        "losses": 5,
+        "ties": 96
+      }
+    }
+  }
+}

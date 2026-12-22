@@ -1,0 +1,12 @@
+.venv/
+.runtime/
+__pycache__/
+*.py[cod]
+research/sr/*
+!research/sr/README.md
+runs/
+scratch/
+.env
+node_modules/
+dist/
+research/review/questions.json

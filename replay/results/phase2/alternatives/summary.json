@@ -1,0 +1,375 @@
+{
+  "all": {
+    "n": 288,
+    "tasks": 48,
+    "counts": {
+      "original": {
+        "prior_loss": 62,
+        "intended": 80,
+        "alternative": 87,
+        "neither": 59,
+        "either": 167
+      },
+      "clarified": {
+        "prior_loss": 72,
+        "intended": 159,
+        "alternative": 12,
+        "neither": 45,
+        "either": 171
+      }
+    },
+    "paired": {
+      "intended": {
+        "n": 288,
+        "tasks": 48,
+        "delta_pp": 27.431,
+        "ci95_pp": [
+          19.444,
+          35.764
+        ],
+        "higher": 87,
+        "lower": 8,
+        "ties": 193,
+        "left": "clarified",
+        "right": "original",
+        "field": "intended"
+      },
+      "either": {
+        "n": 288,
+        "tasks": 48,
+        "delta_pp": 1.389,
+        "ci95_pp": [
+          -4.514,
+          7.639
+        ],
+        "higher": 29,
+        "lower": 25,
+        "ties": 234,
+        "left": "clarified",
+        "right": "original",
+        "field": "either"
+      }
+    },
+    "transitions": {
+      "prior_loss": {
+        "alternative": 1,
+        "intended": 12,
+        "neither": 3,
+        "prior_loss": 46
+      },
+      "intended": {
+        "intended": 72,
+        "neither": 5,
+        "prior_loss": 3
+      },
+      "alternative": {
+        "alternative": 9,
+        "intended": 61,
+        "neither": 7,
+        "prior_loss": 10
+      },
+      "neither": {
+        "alternative": 2,
+        "intended": 14,
+        "neither": 30,
+        "prior_loss": 13
+      }
+    }
+  },
+  "by_family": {
+    "index": {
+      "n": 72,
+      "tasks": 12,
+      "counts": {
+        "original": {
+          "prior_loss": 10,
+          "intended": 29,
+          "alternative": 20,
+          "neither": 13,
+          "either": 49
+        },
+        "clarified": {
+          "prior_loss": 13,
+          "intended": 42,
+          "alternative": 2,
+          "neither": 15,
+          "either": 44
+        }
+      },
+      "paired": {
+        "intended": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 18.056,
+          "ci95_pp": [
+            0.0,
+            37.5
+          ],
+          "higher": 17,
+          "lower": 4,
+          "ties": 51,
+          "left": "clarified",
+          "right": "original",
+          "field": "intended"
+        },
+        "either": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": -6.944,
+          "ci95_pp": [
+            -16.667,
+            2.778
+          ],
+          "higher": 2,
+          "lower": 7,
+          "ties": 63,
+          "left": "clarified",
+          "right": "original",
+          "field": "either"
+        }
+      },
+      "transitions": {
+        "prior_loss": {
+          "intended": 2,
+          "prior_loss": 8
+        },
+        "intended": {
+          "intended": 25,
+          "neither": 3,
+          "prior_loss": 1
+        },
+        "alternative": {
+          "alternative": 2,
+          "intended": 15,
+          "neither": 1,
+          "prior_loss": 2
+        },
+        "neither": {
+          "neither": 11,
+          "prior_loss": 2
+        }
+      }
+    },
+    "boundary": {
+      "n": 72,
+      "tasks": 12,
+      "counts": {
+        "original": {
+          "prior_loss": 36,
+          "intended": 10,
+          "alternative": 15,
+          "neither": 11,
+          "either": 25
+        },
+        "clarified": {
+          "prior_loss": 40,
+          "intended": 17,
+          "alternative": 3,
+          "neither": 12,
+          "either": 20
+        }
+      },
+      "paired": {
+        "intended": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 9.722,
+          "ci95_pp": [
+            -1.389,
+            20.833
+          ],
+          "higher": 10,
+          "lower": 3,
+          "ties": 59,
+          "left": "clarified",
+          "right": "original",
+          "field": "intended"
+        },
+        "either": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": -6.944,
+          "ci95_pp": [
+            -16.667,
+            2.778
+          ],
+          "higher": 6,
+          "lower": 11,
+          "ties": 55,
+          "left": "clarified",
+          "right": "original",
+          "field": "either"
+        }
+      },
+      "transitions": {
+        "prior_loss": {
+          "intended": 5,
+          "neither": 1,
+          "prior_loss": 30
+        },
+        "intended": {
+          "intended": 7,
+          "neither": 1,
+          "prior_loss": 2
+        },
+        "alternative": {
+          "alternative": 2,
+          "intended": 5,
+          "neither": 3,
+          "prior_loss": 5
+        },
+        "neither": {
+          "alternative": 1,
+          "neither": 7,
+          "prior_loss": 3
+        }
+      }
+    },
+    "missing": {
+      "n": 72,
+      "tasks": 12,
+      "counts": {
+        "original": {
+          "prior_loss": 10,
+          "intended": 27,
+          "alternative": 16,
+          "neither": 19,
+          "either": 43
+        },
+        "clarified": {
+          "prior_loss": 5,
+          "intended": 56,
+          "alternative": 1,
+          "neither": 10,
+          "either": 57
+        }
+      },
+      "paired": {
+        "intended": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 40.278,
+          "ci95_pp": [
+            25.0,
+            55.556
+          ],
+          "higher": 30,
+          "lower": 1,
+          "ties": 41,
+          "left": "clarified",
+          "right": "original",
+          "field": "intended"
+        },
+        "either": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 19.444,
+          "ci95_pp": [
+            5.556,
+            34.722
+          ],
+          "higher": 16,
+          "lower": 2,
+          "ties": 54,
+          "left": "clarified",
+          "right": "original",
+          "field": "either"
+        }
+      },
+      "transitions": {
+        "prior_loss": {
+          "intended": 5,
+          "neither": 1,
+          "prior_loss": 4
+        },
+        "intended": {
+          "intended": 26,
+          "neither": 1
+        },
+        "alternative": {
+          "intended": 15,
+          "neither": 1
+        },
+        "neither": {
+          "alternative": 1,
+          "intended": 10,
+          "neither": 7,
+          "prior_loss": 1
+        }
+      }
+    },
+    "tie": {
+      "n": 72,
+      "tasks": 12,
+      "counts": {
+        "original": {
+          "prior_loss": 6,
+          "intended": 14,
+          "alternative": 36,
+          "neither": 16,
+          "either": 50
+        },
+        "clarified": {
+          "prior_loss": 14,
+          "intended": 44,
+          "alternative": 6,
+          "neither": 8,
+          "either": 50
+        }
+      },
+      "paired": {
+        "intended": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 41.667,
+          "ci95_pp": [
+            27.778,
+            54.167
+          ],
+          "higher": 30,
+          "lower": 0,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "intended"
+        },
+        "either": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -5.556,
+            5.556
+          ],
+          "higher": 5,
+          "lower": 5,
+          "ties": 62,
+          "left": "clarified",
+          "right": "original",
+          "field": "either"
+        }
+      },
+      "transitions": {
+        "prior_loss": {
+          "alternative": 1,
+          "neither": 1,
+          "prior_loss": 4
+        },
+        "intended": {
+          "intended": 14
+        },
+        "alternative": {
+          "alternative": 5,
+          "intended": 26,
+          "neither": 2,
+          "prior_loss": 3
+        },
+        "neither": {
+          "intended": 4,
+          "neither": 5,
+          "prior_loss": 7
+        }
+      }
+    }
+  }
+}

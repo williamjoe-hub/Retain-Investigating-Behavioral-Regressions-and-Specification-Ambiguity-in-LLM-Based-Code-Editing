@@ -1,0 +1,1 @@
+2026-12-21 | EXP-001 | local collection complete | 960 edits, 378 repairs, 36 edit clarifications, 54 repair diagnostics, 1,920 additional inputs | 167/901 eligible edits regressed | post-hoc feedback result concentrated in dotted option prompts | see report.md and results/diagnosis/summary.json | optional human contract adjudication pending

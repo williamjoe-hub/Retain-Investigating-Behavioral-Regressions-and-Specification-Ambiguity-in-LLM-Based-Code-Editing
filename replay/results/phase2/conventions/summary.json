@@ -1,0 +1,943 @@
+{
+  "primary": "clean",
+  "all": {
+    "n": 360,
+    "tasks": 60,
+    "original": {
+      "clean": 103,
+      "new_ok": 119,
+      "regressed": 94,
+      "silent": 16,
+      "prior_lost": 856,
+      "new_pass": 1102,
+      "invalid": 4,
+      "truncated": 0,
+      "capped_checks": 6
+    },
+    "clarified": {
+      "clean": 207,
+      "new_ok": 234,
+      "regressed": 83,
+      "silent": 27,
+      "prior_lost": 717,
+      "new_pass": 1742,
+      "invalid": 7,
+      "truncated": 0,
+      "capped_checks": 0
+    },
+    "added_checks": 2340,
+    "paired": {
+      "clean": {
+        "n": 360,
+        "tasks": 60,
+        "delta_pp": 28.889,
+        "ci95_pp": [
+          21.944,
+          35.833
+        ],
+        "higher": 113,
+        "lower": 9,
+        "ties": 238,
+        "left": "clarified",
+        "right": "original",
+        "field": "clean"
+      },
+      "new_ok": {
+        "n": 360,
+        "tasks": 60,
+        "delta_pp": 31.944,
+        "ci95_pp": [
+          25.0,
+          38.889
+        ],
+        "higher": 125,
+        "lower": 10,
+        "ties": 225,
+        "left": "clarified",
+        "right": "original",
+        "field": "new_ok"
+      },
+      "regressed": {
+        "n": 360,
+        "tasks": 60,
+        "delta_pp": -3.056,
+        "ci95_pp": [
+          -8.611,
+          2.222
+        ],
+        "higher": 28,
+        "lower": 39,
+        "ties": 293,
+        "left": "clarified",
+        "right": "original",
+        "field": "regressed"
+      },
+      "silent": {
+        "n": 360,
+        "tasks": 60,
+        "delta_pp": 3.056,
+        "ci95_pp": [
+          0.833,
+          5.556
+        ],
+        "higher": 20,
+        "lower": 9,
+        "ties": 331,
+        "left": "clarified",
+        "right": "original",
+        "field": "silent"
+      }
+    }
+  },
+  "by_family": {
+    "mapping": {
+      "n": 72,
+      "tasks": 12,
+      "original": {
+        "clean": 23,
+        "new_ok": 23,
+        "regressed": 32,
+        "silent": 0,
+        "prior_lost": 330,
+        "new_pass": 220,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 6
+      },
+      "clarified": {
+        "clean": 48,
+        "new_ok": 49,
+        "regressed": 11,
+        "silent": 1,
+        "prior_lost": 94,
+        "new_pass": 393,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 480,
+      "paired": {
+        "clean": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 34.722,
+          "ci95_pp": [
+            25.0,
+            43.056
+          ],
+          "higher": 26,
+          "lower": 1,
+          "ties": 45,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        },
+        "new_ok": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 36.111,
+          "ci95_pp": [
+            26.389,
+            44.444
+          ],
+          "higher": 27,
+          "lower": 1,
+          "ties": 44,
+          "left": "clarified",
+          "right": "original",
+          "field": "new_ok"
+        },
+        "regressed": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": -29.167,
+          "ci95_pp": [
+            -41.667,
+            -18.056
+          ],
+          "higher": 2,
+          "lower": 23,
+          "ties": 47,
+          "left": "clarified",
+          "right": "original",
+          "field": "regressed"
+        },
+        "silent": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 1.389,
+          "ci95_pp": [
+            0.0,
+            4.167
+          ],
+          "higher": 1,
+          "lower": 0,
+          "ties": 71,
+          "left": "clarified",
+          "right": "original",
+          "field": "silent"
+        }
+      }
+    },
+    "index": {
+      "n": 72,
+      "tasks": 12,
+      "original": {
+        "clean": 29,
+        "new_ok": 32,
+        "regressed": 10,
+        "silent": 3,
+        "prior_lost": 106,
+        "new_pass": 241,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 42,
+        "new_ok": 46,
+        "regressed": 13,
+        "silent": 4,
+        "prior_lost": 133,
+        "new_pass": 327,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 462,
+      "paired": {
+        "clean": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 18.056,
+          "ci95_pp": [
+            0.0,
+            37.5
+          ],
+          "higher": 17,
+          "lower": 4,
+          "ties": 51,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        },
+        "new_ok": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 19.444,
+          "ci95_pp": [
+            1.389,
+            38.889
+          ],
+          "higher": 19,
+          "lower": 5,
+          "ties": 48,
+          "left": "clarified",
+          "right": "original",
+          "field": "new_ok"
+        },
+        "regressed": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 4.167,
+          "ci95_pp": [
+            -4.167,
+            11.111
+          ],
+          "higher": 5,
+          "lower": 2,
+          "ties": 65,
+          "left": "clarified",
+          "right": "original",
+          "field": "regressed"
+        },
+        "silent": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 1.389,
+          "ci95_pp": [
+            -4.167,
+            6.944
+          ],
+          "higher": 4,
+          "lower": 3,
+          "ties": 65,
+          "left": "clarified",
+          "right": "original",
+          "field": "silent"
+        }
+      }
+    },
+    "boundary": {
+      "n": 72,
+      "tasks": 12,
+      "original": {
+        "clean": 10,
+        "new_ok": 22,
+        "regressed": 36,
+        "silent": 12,
+        "prior_lost": 303,
+        "new_pass": 240,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 17,
+        "new_ok": 37,
+        "regressed": 40,
+        "silent": 20,
+        "prior_lost": 333,
+        "new_pass": 310,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 474,
+      "paired": {
+        "clean": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 9.722,
+          "ci95_pp": [
+            -1.389,
+            20.833
+          ],
+          "higher": 10,
+          "lower": 3,
+          "ties": 59,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        },
+        "new_ok": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 20.833,
+          "ci95_pp": [
+            6.944,
+            33.333
+          ],
+          "higher": 18,
+          "lower": 3,
+          "ties": 51,
+          "left": "clarified",
+          "right": "original",
+          "field": "new_ok"
+        },
+        "regressed": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 5.556,
+          "ci95_pp": [
+            -4.167,
+            15.278
+          ],
+          "higher": 10,
+          "lower": 6,
+          "ties": 56,
+          "left": "clarified",
+          "right": "original",
+          "field": "regressed"
+        },
+        "silent": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 11.111,
+          "ci95_pp": [
+            4.167,
+            19.444
+          ],
+          "higher": 13,
+          "lower": 5,
+          "ties": 54,
+          "left": "clarified",
+          "right": "original",
+          "field": "silent"
+        }
+      }
+    },
+    "missing": {
+      "n": 72,
+      "tasks": 12,
+      "original": {
+        "clean": 27,
+        "new_ok": 28,
+        "regressed": 10,
+        "silent": 1,
+        "prior_lost": 64,
+        "new_pass": 217,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 56,
+        "new_ok": 56,
+        "regressed": 5,
+        "silent": 0,
+        "prior_lost": 27,
+        "new_pass": 384,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 450,
+      "paired": {
+        "clean": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 40.278,
+          "ci95_pp": [
+            25.0,
+            55.556
+          ],
+          "higher": 30,
+          "lower": 1,
+          "ties": 41,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        },
+        "new_ok": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 38.889,
+          "ci95_pp": [
+            25.0,
+            54.167
+          ],
+          "higher": 29,
+          "lower": 1,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "new_ok"
+        },
+        "regressed": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": -6.944,
+          "ci95_pp": [
+            -16.667,
+            0.0
+          ],
+          "higher": 1,
+          "lower": 6,
+          "ties": 65,
+          "left": "clarified",
+          "right": "original",
+          "field": "regressed"
+        },
+        "silent": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": -1.389,
+          "ci95_pp": [
+            -4.167,
+            0.0
+          ],
+          "higher": 0,
+          "lower": 1,
+          "ties": 71,
+          "left": "clarified",
+          "right": "original",
+          "field": "silent"
+        }
+      }
+    },
+    "tie": {
+      "n": 72,
+      "tasks": 12,
+      "original": {
+        "clean": 14,
+        "new_ok": 14,
+        "regressed": 6,
+        "silent": 0,
+        "prior_lost": 53,
+        "new_pass": 184,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 44,
+        "new_ok": 46,
+        "regressed": 14,
+        "silent": 2,
+        "prior_lost": 130,
+        "new_pass": 328,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 474,
+      "paired": {
+        "clean": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 41.667,
+          "ci95_pp": [
+            27.778,
+            54.167
+          ],
+          "higher": 30,
+          "lower": 0,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        },
+        "new_ok": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 44.444,
+          "ci95_pp": [
+            27.778,
+            59.722
+          ],
+          "higher": 32,
+          "lower": 0,
+          "ties": 40,
+          "left": "clarified",
+          "right": "original",
+          "field": "new_ok"
+        },
+        "regressed": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 11.111,
+          "ci95_pp": [
+            2.778,
+            19.444
+          ],
+          "higher": 10,
+          "lower": 2,
+          "ties": 60,
+          "left": "clarified",
+          "right": "original",
+          "field": "regressed"
+        },
+        "silent": {
+          "n": 72,
+          "tasks": 12,
+          "delta_pp": 2.778,
+          "ci95_pp": [
+            0.0,
+            6.944
+          ],
+          "higher": 2,
+          "lower": 0,
+          "ties": 70,
+          "left": "clarified",
+          "right": "original",
+          "field": "silent"
+        }
+      }
+    }
+  },
+  "by_domain": {
+    "events": {
+      "n": 120,
+      "tasks": 20,
+      "original": {
+        "clean": 41,
+        "new_ok": 46,
+        "regressed": 28,
+        "silent": 5,
+        "prior_lost": 277,
+        "new_pass": 303,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 6
+      },
+      "clarified": {
+        "clean": 77,
+        "new_ok": 84,
+        "regressed": 22,
+        "silent": 7,
+        "prior_lost": 190,
+        "new_pass": 532,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 726,
+      "paired": {
+        "clean": {
+          "n": 120,
+          "tasks": 20,
+          "delta_pp": 30.0,
+          "ci95_pp": [
+            20.0,
+            40.833
+          ],
+          "higher": 38,
+          "lower": 2,
+          "ties": 80,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "numbers": {
+      "n": 120,
+      "tasks": 20,
+      "original": {
+        "clean": 38,
+        "new_ok": 42,
+        "regressed": 26,
+        "silent": 4,
+        "prior_lost": 236,
+        "new_pass": 467,
+        "invalid": 3,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 69,
+        "new_ok": 76,
+        "regressed": 25,
+        "silent": 7,
+        "prior_lost": 239,
+        "new_pass": 647,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 840,
+      "paired": {
+        "clean": {
+          "n": 120,
+          "tasks": 20,
+          "delta_pp": 25.833,
+          "ci95_pp": [
+            15.0,
+            37.5
+          ],
+          "higher": 35,
+          "lower": 4,
+          "ties": 81,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "text": {
+      "n": 120,
+      "tasks": 20,
+      "original": {
+        "clean": 24,
+        "new_ok": 31,
+        "regressed": 40,
+        "silent": 7,
+        "prior_lost": 343,
+        "new_pass": 332,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 61,
+        "new_ok": 74,
+        "regressed": 36,
+        "silent": 13,
+        "prior_lost": 288,
+        "new_pass": 563,
+        "invalid": 4,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 774,
+      "paired": {
+        "clean": {
+          "n": 120,
+          "tasks": 20,
+          "delta_pp": 30.833,
+          "ci95_pp": [
+            16.667,
+            45.0
+          ],
+          "higher": 40,
+          "lower": 3,
+          "ties": 77,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    }
+  },
+  "by_model": {
+    "14b": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 17,
+        "new_ok": 18,
+        "regressed": 10,
+        "silent": 1,
+        "prior_lost": 85,
+        "new_pass": 181,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 43,
+        "new_ok": 48,
+        "regressed": 9,
+        "silent": 5,
+        "prior_lost": 67,
+        "new_pass": 340,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 43.333,
+          "ci95_pp": [
+            31.667,
+            56.667
+          ],
+          "higher": 26,
+          "lower": 0,
+          "ties": 34,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "4b": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 20,
+        "new_ok": 22,
+        "regressed": 11,
+        "silent": 2,
+        "prior_lost": 101,
+        "new_pass": 189,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 6
+      },
+      "clarified": {
+        "clean": 39,
+        "new_ok": 47,
+        "regressed": 10,
+        "silent": 8,
+        "prior_lost": 81,
+        "new_pass": 338,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 31.667,
+          "ci95_pp": [
+            16.667,
+            45.0
+          ],
+          "higher": 22,
+          "lower": 3,
+          "ties": 35,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "7b": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 12,
+        "new_ok": 15,
+        "regressed": 28,
+        "silent": 3,
+        "prior_lost": 264,
+        "new_pass": 162,
+        "invalid": 1,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 22,
+        "new_ok": 25,
+        "regressed": 25,
+        "silent": 3,
+        "prior_lost": 219,
+        "new_pass": 212,
+        "invalid": 2,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 16.667,
+          "ci95_pp": [
+            3.333,
+            30.0
+          ],
+          "higher": 14,
+          "lower": 4,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "8b": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 21,
+        "new_ok": 24,
+        "regressed": 14,
+        "silent": 3,
+        "prior_lost": 118,
+        "new_pass": 202,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 39,
+        "new_ok": 42,
+        "regressed": 10,
+        "silent": 3,
+        "prior_lost": 79,
+        "new_pass": 306,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 30.0,
+          "ci95_pp": [
+            18.333,
+            41.667
+          ],
+          "higher": 18,
+          "lower": 0,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "9b": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 27,
+        "new_ok": 32,
+        "regressed": 8,
+        "silent": 5,
+        "prior_lost": 63,
+        "new_pass": 248,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 41,
+        "new_ok": 46,
+        "regressed": 8,
+        "silent": 5,
+        "prior_lost": 69,
+        "new_pass": 327,
+        "invalid": 0,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 23.333,
+          "ci95_pp": [
+            10.0,
+            35.0
+          ],
+          "higher": 16,
+          "lower": 2,
+          "ties": 42,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    },
+    "phi": {
+      "n": 60,
+      "tasks": 60,
+      "original": {
+        "clean": 6,
+        "new_ok": 8,
+        "regressed": 23,
+        "silent": 2,
+        "prior_lost": 225,
+        "new_pass": 120,
+        "invalid": 3,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "clarified": {
+        "clean": 23,
+        "new_ok": 26,
+        "regressed": 21,
+        "silent": 3,
+        "prior_lost": 202,
+        "new_pass": 219,
+        "invalid": 5,
+        "truncated": 0,
+        "capped_checks": 0
+      },
+      "added_checks": 390,
+      "paired": {
+        "clean": {
+          "n": 60,
+          "tasks": 60,
+          "delta_pp": 28.333,
+          "ci95_pp": [
+            16.667,
+            40.0
+          ],
+          "higher": 17,
+          "lower": 0,
+          "ties": 43,
+          "left": "clarified",
+          "right": "original",
+          "field": "clean"
+        }
+      }
+    }
+  },
+  "checks": {
+    "seed": 722,
+    "unique": 2207
+  }
+}

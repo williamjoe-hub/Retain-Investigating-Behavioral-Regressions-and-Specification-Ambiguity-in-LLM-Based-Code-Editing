@@ -1,0 +1,778 @@
+{
+  "n": 36,
+  "eligible": 36,
+  "totals": {
+    "original": {
+      "old_lost": 151,
+      "new_pass": 89,
+      "new_ok": 10,
+      "regressed": 14,
+      "clean": 9
+    },
+    "clarified": {
+      "old_lost": 12,
+      "new_pass": 168,
+      "new_ok": 18,
+      "regressed": 3,
+      "clean": 16
+    }
+  },
+  "rows": [
+    {
+      "task": "line-score",
+      "model": "14b",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 7,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "14b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "14b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 11,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "14b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "14b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 10,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "14b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "line-score",
+      "model": "4b",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "4b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "4b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 11,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "4b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 4,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 4,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "4b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 10,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "4b",
+      "turn": 2,
+      "eligible": 14,
+      "added": 6,
+      "original": {
+        "old_lost": 14,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "line-score",
+      "model": "7b",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 13,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 5,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "7b",
+      "turn": 2,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "7b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 11,
+        "new_pass": 3,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 2,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "7b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 4,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "7b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 5,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "7b",
+      "turn": 2,
+      "eligible": 3,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "line-score",
+      "model": "8b",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "8b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "8b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 11,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 3,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "8b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "8b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 10,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "8b",
+      "turn": 2,
+      "eligible": 14,
+      "added": 6,
+      "original": {
+        "old_lost": 14,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 5,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "line-score",
+      "model": "9b",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 7,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 7,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "9b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "9b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 3,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 3,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "9b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 4,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "9b",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 10,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "9b",
+      "turn": 2,
+      "eligible": 18,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "line-score",
+      "model": "phi",
+      "turn": 1,
+      "eligible": 13,
+      "added": 7,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 7,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "pixel-stamps",
+      "model": "phi",
+      "turn": 2,
+      "eligible": 17,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "peak-indices",
+      "model": "phi",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 11,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 3,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    },
+    {
+      "task": "cross-table",
+      "model": "phi",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": false,
+        "clean": true
+      }
+    },
+    {
+      "task": "network-distance",
+      "model": "phi",
+      "turn": 1,
+      "eligible": 12,
+      "added": 6,
+      "original": {
+        "old_lost": 10,
+        "new_pass": 0,
+        "new_ok": false,
+        "regressed": true,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 5,
+        "new_pass": 6,
+        "new_ok": true,
+        "regressed": true,
+        "clean": false
+      }
+    },
+    {
+      "task": "sight-lines",
+      "model": "phi",
+      "turn": 2,
+      "eligible": 6,
+      "added": 6,
+      "original": {
+        "old_lost": 0,
+        "new_pass": 1,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      },
+      "clarified": {
+        "old_lost": 0,
+        "new_pass": 2,
+        "new_ok": false,
+        "regressed": false,
+        "clean": false
+      }
+    }
+  ]
+}

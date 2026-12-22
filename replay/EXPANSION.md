@@ -1,0 +1,5 @@
+# Extension, 21 December 2026
+
+After seeing the 16-task, three-model pilot, we added three more local checkpoints and commissioned a separate 24-task set with shorter requirements. The new tasks were authored without inspecting model outputs. They are a second stratum, not a random sample or an independent lab replication. Compare the two strata separately, retaining the pilot's selection rules and budgets. The primary comparison on the 24 additional tasks is greedy line diversity versus exact uniform sampling at three tests. The other strategies, models and full 40-task aggregate are descriptive.
+
+Checkpoints added: Phi-4-mini-instruct, Qwen3.5-9B and Qwen3-14B, all Q4_K_M, greedy non-thinking like the initial three. Use all six on all tasks. Use three slots of 3,584 tokens on 14B to fit the laptop. Other models retain four slots of 6,144. Preserve all first answers. Distinguish syntax failures, assertions, runtime exceptions and resource exhaustion. Explicitly examine the subset with runnable versions, and the subset passing every new check. Keep SR-Eval separate.

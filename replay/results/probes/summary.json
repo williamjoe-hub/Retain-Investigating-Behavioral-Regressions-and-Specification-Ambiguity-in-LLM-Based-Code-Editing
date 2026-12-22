@@ -1,0 +1,78 @@
+{
+  "per_task": 48,
+  "tasks": 40,
+  "all": {
+    "edits": 960,
+    "eligible": 837,
+    "prior": 36066,
+    "lost": 4976,
+    "regressed": 148,
+    "affected_tasks": 36,
+    "any_probe_failure": 386,
+    "capped": 64,
+    "invalid": 28
+  },
+  "clean": {
+    "edits": 173,
+    "eligible": 173,
+    "prior": 8264,
+    "lost": 0,
+    "regressed": 0,
+    "affected_tasks": 0,
+    "any_probe_failure": 0,
+    "capped": 0,
+    "invalid": 0
+  },
+  "previously_undetected": {
+    "edits": 793,
+    "eligible": 675,
+    "prior": 28990,
+    "lost": 14,
+    "regressed": 5,
+    "affected_tasks": 3,
+    "any_probe_failure": 234,
+    "capped": 21,
+    "invalid": 18
+  },
+  "new_green": {
+    "edits": 210,
+    "eligible": 209,
+    "prior": 9948,
+    "lost": 286,
+    "regressed": 8,
+    "affected_tasks": 6,
+    "any_probe_failure": 12,
+    "capped": 0,
+    "invalid": 0
+  },
+  "new_green_undetected": {
+    "edits": 199,
+    "eligible": 198,
+    "prior": 9420,
+    "lost": 0,
+    "regressed": 0,
+    "affected_tasks": 0,
+    "any_probe_failure": 4,
+    "capped": 0,
+    "invalid": 0
+  },
+  "repairs": 126,
+  "generic": {
+    "strict_original": 14,
+    "strict_augmented": 12,
+    "capped": 0,
+    "invalid": 2
+  },
+  "input_only": {
+    "strict_original": 15,
+    "strict_augmented": 14,
+    "capped": 0,
+    "invalid": 2
+  },
+  "concrete": {
+    "strict_original": 33,
+    "strict_augmented": 33,
+    "capped": 0,
+    "invalid": 3
+  }
+}
