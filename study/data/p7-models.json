@@ -1,0 +1,128 @@
+{
+  "4b": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+    "slots": 4,
+    "ctx": 6144,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  },
+  "8b": {
+    "model": "Qwen3-8B-Q4_K_M.gguf",
+    "model_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "slots": 4,
+    "ctx": 6144,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  },
+  "7b": {
+    "model": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+    "model_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "slots": 4,
+    "ctx": 6144,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  },
+  "phi": {
+    "model": "Phi-4-mini-instruct-Q4_K_M.gguf",
+    "model_sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
+    "slots": 4,
+    "ctx": 6144,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  },
+  "9b": {
+    "model": "Qwen3.5-9B-Q4_K_M.gguf",
+    "model_sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+    "slots": 4,
+    "ctx": 6144,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  },
+  "14b": {
+    "model": "Qwen3-14B-Q4_K_M.gguf",
+    "model_sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+    "slots": 3,
+    "ctx": 3584,
+    "params": {
+      "seed": 2027,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0,
+      "min_p": 0.0,
+      "max_tokens": 1152,
+      "repeat_penalty": 1.0,
+      "stream": false,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "executable_sha256": "295aee0d4ca067b92d455e38a0d261426a3ff3c689f5d67010294ffba09d06d9"
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "revision_id": "shapes-01",
+  "repository": "xolox/python-humanfriendly",
+  "function": "format_number",
+  "upstream_commit": "https://github.com/xolox/python-humanfriendly/commit/6f3d9803f3d258d3e51e33c5e0235cdcb08510f5",
+  "before_commit": "f4efa449bfcc671dd07a43d33c19ded9e2346548",
+  "after_commit": "6f3d9803f3d258d3e51e33c5e0235cdcb08510f5",
+  "model": "Phi-4-mini-instruct (Q4_K_M)",
+  "change": "Keep the minus sign separate from the groups of integer digits and preserve it on the result. Keep the existing truncation of fractional digits.",
+  "selection": {
+    "direct": "direct",
+    "acceptance": "direct",
+    "keep_all": "review",
+    "guard": "review"
+  },
+  "inputs": [
+    {
+      "args": [
+        0
+      ],
+      "old": "0",
+      "new": "0",
+      "source": "probe",
+      "label": "p0000",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        1
+      ],
+      "old": "1",
+      "new": "1",
+      "source": "probe",
+      "label": "p0001",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        10
+      ],
+      "old": "10",
+      "new": "10",
+      "source": "probe",
+      "label": "p0002",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        100
+      ],
+      "old": "100",
+      "new": "100",
+      "source": "probe",
+      "label": "p0003",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "old": "1,000",
+      "new": "1,000",
+      "source": "probe",
+      "label": "p0004",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        10000
+      ],
+      "old": "10,000",
+      "new": "10,000",
+      "source": "probe",
+      "label": "p0005",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        100000
+      ],
+      "old": "100,000",
+      "new": "100,000",
+      "source": "probe",
+      "label": "p0006",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        1000000
+      ],
+      "old": "1,000,000",
+      "new": "1,000,000",
+      "source": "probe",
+      "label": "p0007",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        123456789
+      ],
+      "old": "123,456,789",
+      "new": "123,456,789",
+      "source": "probe",
+      "label": "p0008",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        -1
+      ],
+      "old": "-1",
+      "new": "-1",
+      "source": "probe",
+      "label": "p0009",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -12
+      ],
+      "old": "-12",
+      "new": "-12",
+      "source": "probe",
+      "label": "p0010",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -123
+      ],
+      "old": "-,123",
+      "new": "-123",
+      "source": "probe",
+      "label": "p0011",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -100
+      ],
+      "old": "-,100",
+      "new": "-100",
+      "source": "probe",
+      "label": "p0012",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -900
+      ],
+      "old": "-,900",
+      "new": "-900",
+      "source": "probe",
+      "label": "p0013",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -1234
+      ],
+      "old": "-1,234",
+      "new": "-1,234",
+      "source": "probe",
+      "label": "p0014",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -12345
+      ],
+      "old": "-12,345",
+      "new": "-12,345",
+      "source": "probe",
+      "label": "p0015",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        -100000
+      ],
+      "old": "-,100,000",
+      "new": "-100,000",
+      "source": "probe",
+      "label": "p0016",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        -654321
+      ],
+      "old": "-,654,321",
+      "new": "-654,321",
+      "source": "probe",
+      "label": "p0017",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -9999999
+      ],
+      "old": "-9,999,999",
+      "new": "-9,999,999",
+      "source": "probe",
+      "label": "p0018",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -123456789
+      ],
+      "old": "-,123,456,789",
+      "new": "-123,456,789",
+      "source": "probe",
+      "label": "p0019",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        -999999999999
+      ],
+      "old": "-,999,999,999,999",
+      "new": "-999,999,999,999",
+      "source": "probe",
+      "label": "p0020",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-987.6059",
+        0
+      ],
+      "old": "-,987",
+      "new": "-987",
+      "source": "probe",
+      "label": "p0021",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-987.6059",
+        1
+      ],
+      "old": "-,987.6",
+      "new": "-987.6",
+      "source": "probe",
+      "label": "p0022",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-987.6059",
+        2
+      ],
+      "old": "-,987.6",
+      "new": "-987.6",
+      "source": "probe",
+      "label": "p0023",
+      "role": "visible_acceptance"
+    },
+    {
+      "args": [
+        "-987.6059",
+        4
+      ],
+      "old": "-,987.6059",
+      "new": "-987.6059",
+      "source": "probe",
+      "label": "p0024",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-654321.092",
+        0
+      ],
+      "old": "-,654,321",
+      "new": "-654,321",
+      "source": "probe",
+      "label": "p0025",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-654321.092",
+        1
+      ],
+      "old": "-,654,321",
+      "new": "-654,321",
+      "source": "probe",
+      "label": "p0026",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-654321.092",
+        2
+      ],
+      "old": "-,654,321.09",
+      "new": "-654,321.09",
+      "source": "probe",
+      "label": "p0027",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-654321.092",
+        4
+      ],
+      "old": "-,654,321.092",
+      "new": "-654,321.092",
+      "source": "probe",
+      "label": "p0028",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        "-1.50",
+        0
+      ],
+      "old": "-1",
+      "new": "-1",
+      "source": "probe",
+      "label": "p0029",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-1.50",
+        1
+      ],
+      "old": "-1.5",
+      "new": "-1.5",
+      "source": "probe",
+      "label": "p0030",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-1.50",
+        2
+      ],
+      "old": "-1.5",
+      "new": "-1.5",
+      "source": "probe",
+      "label": "p0031",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "-1.50",
+        4
+      ],
+      "old": "-1.5",
+      "new": "-1.5",
+      "source": "probe",
+      "label": "p0032",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "0.4001",
+        0
+      ],
+      "old": "0",
+      "new": "0",
+      "source": "probe",
+      "label": "p0033",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        "0.4001",
+        1
+      ],
+      "old": "0.4",
+      "new": "0.4",
+      "source": "probe",
+      "label": "p0034",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "0.4001",
+        2
+      ],
+      "old": "0.4",
+      "new": "0.4",
+      "source": "probe",
+      "label": "p0035",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "0.4001",
+        4
+      ],
+      "old": "0.4001",
+      "new": "0.4001",
+      "source": "probe",
+      "label": "p0036",
+      "role": "held_out"
+    },
+    {
+      "args": [
+        "789123.56",
+        0
+      ],
+      "old": "789,123",
+      "new": "789,123",
+      "source": "probe",
+      "label": "p0037",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        "789123.56",
+        1
+      ],
+      "old": "789,123.5",
+      "new": "789,123.5",
+      "source": "probe",
+      "label": "p0038",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        "789123.56",
+        2
+      ],
+      "old": "789,123.56",
+      "new": "789,123.56",
+      "source": "probe",
+      "label": "p0039",
+      "role": "visible_old_check"
+    },
+    {
+      "args": [
+        "789123.56",
+        4
+      ],
+      "old": "789,123.56",
+      "new": "789,123.56",
+      "source": "probe",
+      "label": "p0040",
+      "role": "held_out"
+    }
+  ],
+  "verdicts": [
+    {
+      "candidate": "direct",
+      "passed_visible_acceptance": false,
+      "passed_current_expectation": [
+        "p0000",
+        "p0001",
+        "p0009",
+        "p0020"
+      ],
+      "passed_old_expectation": [
+        "p0000",
+        "p0001",
+        "p0009"
+      ]
+    },
+    {
+      "candidate": "minimal",
+      "passed_visible_acceptance": false,
+      "passed_current_expectation": [
+        "p0000",
+        "p0001",
+        "p0002",
+        "p0003",
+        "p0004",
+        "p0005",
+        "p0006",
+        "p0007",
+        "p0008",
+        "p0009",
+        "p0010",
+        "p0011",
+        "p0012",
+        "p0013",
+        "p0014",
+        "p0015",
+        "p0016",
+        "p0017",
+        "p0018",
+        "p0019",
+        "p0020"
+      ],
+      "passed_old_expectation": [
+        "p0000",
+        "p0001",
+        "p0002",
+        "p0003",
+        "p0004",
+        "p0005",
+        "p0006",
+        "p0007",
+        "p0008",
+        "p0009",
+        "p0010",
+        "p0014",
+        "p0015",
+        "p0018"
+      ]
+    },
+    {
+      "candidate": "review",
+      "passed_visible_acceptance": false,
+      "passed_current_expectation": [
+        "p0000",
+        "p0001",
+        "p0002",
+        "p0003",
+        "p0004",
+        "p0005",
+        "p0006",
+        "p0007",
+        "p0008",
+        "p0009",
+        "p0010",
+        "p0014",
+        "p0015",
+        "p0018",
+        "p0029",
+        "p0030",
+        "p0031",
+        "p0032",
+        "p0033",
+        "p0034",
+        "p0035",
+        "p0036",
+        "p0037",
+        "p0038",
+        "p0039",
+        "p0040"
+      ],
+      "passed_old_expectation": [
+        "p0000",
+        "p0001",
+        "p0002",
+        "p0003",
+        "p0004",
+        "p0005",
+        "p0006",
+        "p0007",
+        "p0008",
+        "p0009",
+        "p0010",
+        "p0011",
+        "p0012",
+        "p0013",
+        "p0014",
+        "p0015",
+        "p0016",
+        "p0017",
+        "p0018",
+        "p0019",
+        "p0020",
+        "p0021",
+        "p0022",
+        "p0023",
+        "p0024",
+        "p0025",
+        "p0026",
+        "p0027",
+        "p0028",
+        "p0029",
+        "p0030",
+        "p0031",
+        "p0032",
+        "p0033",
+        "p0034",
+        "p0035",
+        "p0036",
+        "p0037",
+        "p0038",
+        "p0039",
+        "p0040"
+      ]
+    },
+    {
+      "candidate": "alternative",
+      "passed_visible_acceptance": false,
+      "passed_current_expectation": [
+        "p0000",
+        "p0001",
+        "p0009"
+      ],
+      "passed_old_expectation": [
+        "p0000",
+        "p0001",
+        "p0009"
+      ]
+    }
+  ]
+}

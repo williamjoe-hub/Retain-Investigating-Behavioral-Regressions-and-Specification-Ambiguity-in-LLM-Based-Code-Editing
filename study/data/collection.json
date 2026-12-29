@@ -1,0 +1,131 @@
+{
+  "4": {
+    "dual": {
+      "calls": 1152,
+      "truncated": 0,
+      "prompt_tokens": 243755,
+      "completion_tokens": 115394
+    },
+    "guard": {
+      "calls": 288,
+      "truncated": 0,
+      "prompt_tokens": 66148,
+      "completion_tokens": 34052
+    },
+    "example": {
+      "calls": 39,
+      "truncated": 0,
+      "prompt_tokens": 9134,
+      "completion_tokens": 3046
+    },
+    "ask_question": {
+      "calls": 72,
+      "truncated": 18,
+      "prompt_tokens": 22553,
+      "completion_tokens": 6086
+    },
+    "ask_reflection": {
+      "calls": 72,
+      "truncated": 0,
+      "prompt_tokens": 15955,
+      "completion_tokens": 6855
+    },
+    "cap": {
+      "calls": 18,
+      "truncated": 4,
+      "prompt_tokens": 5864,
+      "completion_tokens": 7782
+    }
+  },
+  "5": {
+    "n": 432,
+    "prompt_tokens": 142579,
+    "completion_tokens": 78890,
+    "load_errors": 18,
+    "truncated": 1
+  },
+  "6": {
+    "guard": {
+      "requests": 288,
+      "judge": 288,
+      "code": 0,
+      "truncated": 43,
+      "prompt_tokens": 129646,
+      "completion_tokens": 8460
+    },
+    "structure": {
+      "requests": 648,
+      "judge": 216,
+      "code": 432,
+      "truncated": 4,
+      "prompt_tokens": 232334,
+      "completion_tokens": 47396
+    },
+    "transfer": {
+      "requests": 108,
+      "judge": 0,
+      "code": 108,
+      "truncated": 3,
+      "prompt_tokens": 62350,
+      "completion_tokens": 45211
+    },
+    "repair": {
+      "requests": 1138,
+      "judge": 0,
+      "code": 1138,
+      "truncated": 1,
+      "prompt_tokens": 394356,
+      "completion_tokens": 125210
+    },
+    "mirror": {
+      "requests": 216,
+      "judge": 0,
+      "code": 216,
+      "truncated": 0,
+      "prompt_tokens": 54073,
+      "completion_tokens": 23103
+    },
+    "trusted": {
+      "requests": 166,
+      "judge": 0,
+      "code": 166,
+      "truncated": 0,
+      "prompt_tokens": 64319,
+      "completion_tokens": 24852
+    }
+  },
+  "7": {
+    "structure": {
+      "calls": 5940,
+      "judge": 540,
+      "code": 5400,
+      "capped": 41,
+      "prompt_tokens": 1739793,
+      "completion_tokens": 757131
+    },
+    "transfer": {
+      "calls": 2610,
+      "judge": 522,
+      "code": 2088,
+      "capped": 68,
+      "prompt_tokens": 863952,
+      "completion_tokens": 474356
+    },
+    "repair/structure": {
+      "calls": 342,
+      "judge": 0,
+      "code": 342,
+      "capped": 1,
+      "prompt_tokens": 142806,
+      "completion_tokens": 67411
+    },
+    "tokens": {
+      "calls": 720,
+      "judge": 0,
+      "code": 720,
+      "capped": 13,
+      "prompt_tokens": 200592,
+      "completion_tokens": 113472
+    }
+  }
+}

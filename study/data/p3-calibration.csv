@@ -1,0 +1,4 @@
+url,base,fix,old,new,seed_new_misses,A_complete,A_post_hoc_mismatches,B_complete,B_post_hoc_mismatches,C_complete,C_post_hoc_mismatches,post_hoc_inputs
+https://github.com/pallets/click/issues/1082,297150c7566a38fb672828a36b681792513d99b0,a4763ef93734ccfea497ea10bf0870d588132432,6,4,4,1,0,1,0,1,0,188
+https://github.com/python-humanize/humanize/issues/239,a0602c70bb6e11322107b51114333bab7adab021,c11c08add7cfe22de4f27cd275c89a789c970dae,124,12,4,1,10,1,10,1,10,279
+https://github.com/more-itertools/more-itertools/issues/658,6793bd3e4ed15318746ed2511733f12a9932eb64,9245cd04c043d0d646497934df72549943d5f868,10,4,4,1,0,1,0,1,0,439
