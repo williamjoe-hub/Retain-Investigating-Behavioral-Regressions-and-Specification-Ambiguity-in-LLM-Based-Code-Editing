@@ -1,6 +1,6 @@
 # Retain · The old tests pass. Did the edit work?
 
-[中文](brief-zh.md) · [PDF](brief-en.pdf) · [Interactive demo](README.md) · [Research report](retain-technical-report.pdf)
+[中文](brief-zh.md) · [PDF](brief-en.pdf) · [Interactive demo](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/) · [Research report](retain-technical-report.pdf)
 
 Retain tracks what language models change in Python code and what they leave untouched.
 

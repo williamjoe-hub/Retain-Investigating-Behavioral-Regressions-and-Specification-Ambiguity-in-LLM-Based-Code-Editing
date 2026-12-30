@@ -1,6 +1,6 @@
 # Retain · 旧功能保住了，新要求改对了吗？
 
-[English](brief-en.md) · [PDF](brief-zh.pdf) · [交互演示](README.md) · [研究报告](retain-technical-report.pdf)
+[English](brief-en.md) · [PDF](brief-zh.pdf) · [交互演示](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/?lang=zh) · [研究报告](retain-technical-report.pdf)
 
 模型改完一段 Python 代码，我们分别检查新要求和原本正常的功能。
 

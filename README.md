@@ -2,7 +2,7 @@
 
 **Behavioral regressions and ambiguous requirements in LLM code editing**
 
-[English brief](docs/brief-en.md) · [中文简报](docs/brief-zh.md) · [Download the interactive demo](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/raw/refs/heads/main/dist/retain-interactive.zip)
+[Open the interactive demo](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/) · [English brief](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/brief-en.html) · [中文简报](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/brief-zh.html)
 
 [Technical report (PDF)](docs/retain-technical-report.pdf) · [Full text](docs/research-report.md) · [Reproduce the results](study/README.md) · [Historical case study](docs/historical-pilot.md)
 
@@ -69,7 +69,7 @@ A **strict restoration** recovers all passes lost in the edit and preserves ever
 | Compare feedback conditions | [Protocol](replay/research/proposals/PROP-002-retain.md) · [Original sample](replay/results/phase2/feedback/summary.json) · [Transfer sample](replay/results/phase2/transfer/summary.json) |
 | Check counts and implementation | [Answer ledger](replay/results/phase2/ledger.json) · [Independent audit](replay/p2_audit.py) · [Sensitivity checks](replay/p2_sensitivity.py) |
 
-For the bilingual demo, extract the [offline package](dist/retain-interactive.zip) and open `index.html`. From a clone, open `docs/index.html` directly. The [English PDF](docs/brief-en.pdf) and [中文 PDF](docs/brief-zh.pdf) each fit on one page.
+[Try the demo in your browser](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/) or extract the [offline package](dist/retain-interactive.zip) and open `index.html`. The [English PDF](docs/brief-en.pdf) and [中文 PDF](docs/brief-zh.pdf) each fit on one page.
 
 ### Reproduce the earlier results
 

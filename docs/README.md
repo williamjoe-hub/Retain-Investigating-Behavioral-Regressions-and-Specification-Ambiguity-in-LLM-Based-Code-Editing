@@ -1,10 +1,10 @@
 # Retain
 
-[Download the offline demo](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/raw/refs/heads/main/dist/retain-interactive.zip) · [English brief](brief-en.md) · [中文简报](brief-zh.md) · [Technical report](retain-technical-report.pdf)
+[Open the interactive demo](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/) · [English brief](brief-en.md) · [中文简报](brief-zh.md) · [Technical report](retain-technical-report.pdf)
 
-Extract the ZIP and open [index.html](index.html). The demo opens in English by default. Choose **中文** in the top bar to switch languages. The charts run locally with no installation or network connection.
+The demo opens in English. Choose **中文** in the top bar to switch languages. To work offline, extract the [ZIP](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/raw/refs/heads/main/dist/retain-interactive.zip) and open [index.html](index.html).
 
-解压后打开 [index.html](index.html)，点击右上角的中文。可以逐个测试四份修改，切换选法，或查看每轮修改的结果。
+[直接打开中文演示](https://williamjoe-hub.github.io/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/?lang=zh)，可以逐个测试四份修改，切换选法，或查看每轮修改的结果。
 
 ## Three examples to try
 
