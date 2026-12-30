@@ -442,9 +442,8 @@
   };
 
   const urlParams = new URLSearchParams(window.location.search);
-  let savedLang;
-  try { savedLang = localStorage.getItem('retain_lang'); } catch (_) {}
-  const initialLang = (urlParams.get('lang') || savedLang || 'en') === 'zh' ? 'zh' : 'en';
+  // A shared link always opens in English unless it explicitly requests Chinese.
+  const initialLang = urlParams.get('lang') === 'zh' ? 'zh' : 'en';
 
   const state = {
     lang: initialLang,
@@ -1712,10 +1711,10 @@
       state.lang = btn.dataset.lang;
       try {
         const current = new URL(window.location.href);
-        current.searchParams.set('lang', state.lang);
+        if (state.lang === 'zh') current.searchParams.set('lang', 'zh');
+        else current.searchParams.delete('lang');
         history.replaceState(null, '', current.href);
       } catch (_) {}
-      try { localStorage.setItem('retain_lang', state.lang); } catch (e) {}
       renderAll();
     });
   });

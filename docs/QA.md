@@ -17,6 +17,7 @@ Removing `--check` rebuilds `docs/study-data.js` after checking the public input
 
 | View | Check |
 | --- | --- |
+| Language | Opening `index.html` starts in English even after using Chinese. An explicit `?lang=zh` opens the Chinese demo and brief links. |
 | Number formatting | On `-123`, checking scope retains `-,123`. The minimal edit returns `-123`. The example has 12 inputs to fix and 18 to preserve. |
 | Historical selection | Of 522 sets, 291 have a patch passing the new example and 231 have none. The two model filters each cover 261 sets. |
 | RetainGuard | The 50 avoided regressions split into 8 full passes, 40 matches to every old output and 2 other incomplete edits. Eight gains and two losses give six additional full passes. |
