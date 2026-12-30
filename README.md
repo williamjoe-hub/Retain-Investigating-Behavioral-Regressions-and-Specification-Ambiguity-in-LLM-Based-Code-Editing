@@ -94,6 +94,6 @@ The [cumulative guide](replay/PHASE2.md) covers both phases. The original [Phase
 
 ### Scope and provenance
 
-This exploratory, AI-assisted study uses synthetic functions and single greedy responses. AI assistants helped construct tasks, implement and run experiments, and prepare the bilingual presentation. The [external feasibility check](replay/research/sr/README.md) is separate from the controlled totals of 2,400 ordinary edits and 4,896 responses across all conditions.
+This exploratory, AI-assisted study uses synthetic functions and single greedy responses. AI assistants helped implement and run experiments, and prepare the bilingual presentation. The [external feasibility check](replay/research/sr/README.md) is separate from the controlled totals of 2,400 ordinary edits and 4,896 responses across all conditions.
 
 A replay correction fixed the guest random seed across all transfer repairs after three answers selected ties randomly. The identities of some passing checks changed. All endpoints and aggregate results remained unchanged. See the [correction record](replay/data/phase2/transfer-correction.json) and [verification details](replay/research/experiments/EXP-002-retain/report.md).
