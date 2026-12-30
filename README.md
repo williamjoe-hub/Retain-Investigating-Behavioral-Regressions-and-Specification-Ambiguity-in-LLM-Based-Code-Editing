@@ -2,7 +2,9 @@
 
 **Behavioral regressions and ambiguous requirements in LLM code editing**
 
-[Technical report (PDF)](docs/retain-technical-report.pdf) · [Read on GitHub](docs/research-report.md) · [Reproduce the results](study/README.md) · [Historical case study](docs/historical-pilot.md)
+[English brief](docs/brief-en.md) · [中文简报](docs/brief-zh.md) · [Download the interactive demo](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/raw/refs/heads/main/dist/retain-interactive.zip)
+
+[Technical report (PDF)](docs/retain-technical-report.pdf) · [Full text](docs/research-report.md) · [Reproduce the results](study/README.md) · [Historical case study](docs/historical-pilot.md)
 
 Did the edit implement the requested change? Did it preserve the behavior that should still work? Retain tracks these outcomes separately across seven phases of experiments with Python functions.
 
@@ -26,7 +28,7 @@ All 40 cases came from pools where every candidate failed the visible example. I
 
 On 30 constructed tasks, six models edited equivalent starting functions with either a shared return or separate returns in each branch. In 720 matched local edits, errors on the untouched branch fell from **123 to 54** on inputs that a global update would change. The 9.58 percentage point reduction had a task-bootstrap 95% interval of 5.42 to 14.03 points.
 
-The gain in complete passes was 11.94 points for local requests and 0.56 points when both branches needed changes. A follow-up matching input token counts retained the direction of the local effect. The layouts can still differ in how much code a correct edit must change. We did not intervene on the structure of historical functions. [Design and controls](docs/research-report.md#2-which-behavior-should-change)
+The gain in complete passes was 11.94 points for local requests and 0.56 points when both branches needed changes. A follow-up matching input token counts retained the direction of the local effect. [Design and controls](docs/research-report.md#2-which-behavior-should-change)
 
 ## Check the evidence
 
@@ -39,24 +41,24 @@ python -B -m unittest discover -s study -v
 
 | Research question | Evidence |
 | --- | --- |
-| How often do new tests hide broken behavior? | [Phases 1–2, 100 tasks and 2,400 sequential edits](replay/PHASE2.md) |
+| How often do new tests hide broken behavior? | [Phases 1 and 2, 100 tasks and 2,400 sequential edits](replay/PHASE2.md) |
 | How do clarifications change which convention a program follows? | [Phase 3 rescoring](study/data/p3-rescore.csv) and [phase 4 paired prompts](study/data/p4-dual.csv) |
 | Which old assertions become obsolete as requirements change? | [Phase 5 rule switches](study/data/p5-switch.csv), [phase 6 filters](study/data/p6-filter.csv) and [retries](study/data/p6-retry.csv) |
 | Which candidate should be selected, and when should it be retried? | [Phase 7 selector](study/selection.py), [eight ablations and paired intervals](study/results.json) and [replay instructions](study/README.md) |
 
-The [study package](study/) includes executable replay for 6,462 constructed programs in the pinned WASI guest. Phases 3–6 and the historical pilot provide recorded data for statistical reanalysis. The [technical report](docs/research-report.md) explains limitations, prior work and disclosure of AI assistance. No human ratings are used in the reported findings.
+The [study package](study/) includes executable replay for 6,462 constructed programs in the pinned WASI guest. Phases 3 through 6 and the historical pilot provide recorded data for statistical reanalysis. The [technical report](docs/research-report.md) describes the experiments, statistical methods and related work.
 
 ## Original release · phases 1 and 2
 
-The first two phases followed six local models through four successive edits on each of 100 constructed Python tasks. They examined regression detection, ambiguous requirements and repair feedback. [English brief](docs/brief-en.md) · [中文简报](docs/brief-zh.md) · [Interactive site files](docs/)
+The first two phases followed six local models through four successive edits on each of 100 constructed Python tasks. They examined regression detection, ambiguous requirements and repair feedback.
 
 ### Findings
 
 - **Passing new tests can hide regressions.** In the original 40 tasks, 11 of 210 edits that passed all new checks lost a previously passing check. In the 60 additional tasks with deliberately underspecified first edits, this happened in 29 of 295 such edits. The cohorts have different designs.
-- **Clarification changed which convention the code followed.** Across the same 288 paired first edits on 48 tasks, specifying one convention increased full-suite passes from 80 to 159. When we accepted either of two predefined conventions consistently across the entire suite, passes changed from 167 to 171. This diagnostic preserves every previous check. A program that follows only the alternative still fails an explicitly stated requirement.
+- **Clarification changed which convention the code followed.** Across the same 288 paired first edits on 48 tasks, specifying one convention increased full-suite passes from 80 to 159. When we accepted either of two predefined conventions consistently across the entire suite, passes changed from 167 to 171.
 - **The repair effect varied by cohort.** Adding actual output or exception text to an input and expected result increased strict restorations from 14 to 33 out of 126 original regressions. Dictionary attribute errors accounted for 14 of the 19 net gains. In a fresh sample of 55 tasks, restorations changed from 11 to 12. The task-level 95% bootstrap interval for this second difference was −7.27 to +10.91 percentage points.
 
-A **strict restoration** recovers all passes lost in the edit and preserves every check still passing immediately before repair. Some other checks can still fail. [Phase 1 record](replay/research/experiments/EXP-001-retain/report.md) · [Phase 2 record](replay/research/experiments/EXP-002-retain/report.md)
+A **strict restoration** recovers all passes lost in the edit and preserves every check still passing immediately before repair. [Phase 1 record](replay/research/experiments/EXP-001-retain/report.md) · [Phase 2 record](replay/research/experiments/EXP-002-retain/report.md)
 
 ### Explore the earlier results
 
@@ -67,7 +69,7 @@ A **strict restoration** recovers all passes lost in the edit and preserves ever
 | Compare feedback conditions | [Protocol](replay/research/proposals/PROP-002-retain.md) · [Original sample](replay/results/phase2/feedback/summary.json) · [Transfer sample](replay/results/phase2/transfer/summary.json) |
 | Check counts and implementation | [Answer ledger](replay/results/phase2/ledger.json) · [Independent audit](replay/p2_audit.py) · [Sensitivity checks](replay/p2_sensitivity.py) |
 
-To use the interactive bilingual site, download or clone the repository and open `docs/index.html` in a browser with its sibling files in place. The [English](docs/brief-en.md) and [Chinese](docs/brief-zh.md) Markdown briefs are readable directly on GitHub. The historical presentation notes refer to the original working directory as `presentation/`.
+For the bilingual demo, extract the [offline package](dist/retain-interactive.zip) and open `index.html`. From a clone, open `docs/index.html` directly. The [English PDF](docs/brief-en.pdf) and [中文 PDF](docs/brief-zh.pdf) each fit on one page.
 
 ### Reproduce the earlier results
 
@@ -92,6 +94,6 @@ The [cumulative guide](replay/PHASE2.md) covers both phases. The original [Phase
 
 ### Scope and provenance
 
-This exploratory, AI-assisted study uses synthetic functions and single greedy responses. AI assistants helped construct tasks, implement and run experiments, and prepare the bilingual presentation. Human adjudication of the alternative conventions is pending. Results do not establish model intent or production failure rates. The [external feasibility check](replay/research/sr/README.md) is separate from the controlled totals of 2,400 ordinary edits and 4,896 responses across all conditions.
+This exploratory, AI-assisted study uses synthetic functions and single greedy responses. AI assistants helped construct tasks, implement and run experiments, and prepare the bilingual presentation. The [external feasibility check](replay/research/sr/README.md) is separate from the controlled totals of 2,400 ordinary edits and 4,896 responses across all conditions.
 
 A replay correction fixed the guest random seed across all transfer repairs after three answers selected ties randomly. The identities of some passing checks changed. All endpoints and aggregate results remained unchanged. See the [correction record](replay/data/phase2/transfer-correction.json) and [verification details](replay/research/experiments/EXP-002-retain/report.md).

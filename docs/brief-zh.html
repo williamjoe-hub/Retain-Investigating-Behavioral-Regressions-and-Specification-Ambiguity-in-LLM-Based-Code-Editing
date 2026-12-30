@@ -3,380 +3,319 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retain（第一、二阶段）— 教授速览研究简报（中文）</title>
+  <title>Retain · 旧功能保住了，新要求改对了吗？</title>
   <style>
     :root {
-      --bg: #f6f4ef;
+      --desk: #f3f1ec;
       --paper: #ffffff;
-      --ink: #181a1f;
-      --ink-2: #464d59;
-      --ink-3: #6c7380;
-      --border: #dfd9ce;
-      --impact: #0f766e;
-      --diverse: #2563eb;
-      --random: #64748b;
-      --recent: #c2410c;
-      --warn: #92400e;
-      --warn-bg: #fffbeb;
-      --warn-bd: #fde68a;
-      --alert: #b91c1c;
-      --alert-bg: #fef2f2;
-      --alert-bd: #fecaca;
-      --serif: "Georgia", "Noto Serif SC", "Songti SC", "SimSun", serif;
-      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
-      --mono: "Cascadia Code", "Consolas", monospace;
+      --ink: #1a1b1f;
+      --ink-2: #484e58;
+      --ink-3: #717782;
+      --rule: #ddd8ce;
+      --rule-strong: #1a1b1f;
+      --spruce: #175c55;
+      --rust: #b34a26;
+      --slate: #2f558c;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: clip; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
-      margin: 0;
-      padding: 18px;
-      background: var(--bg);
+      background: var(--desk);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 12.4px;
-      line-height: 1.48;
+      font-size: 14px;
+      line-height: 1.68;
+      padding: 24px 18px 40px;
+      -webkit-font-smoothing: antialiased;
     }
-    .toolbar {
-      max-width: 980px;
-      margin: 0 auto 12px;
+    .nav-strip {
+      max-width: 780px;
+      margin: 0 auto 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
     }
-    .btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 600; padding: 6px 12px;
-      border-radius: 6px; border: 1px solid #c7c0b3;
-      background: #fff; color: var(--ink); text-decoration: none; cursor: pointer;
+    .nav-left { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-strip a, .nav-strip button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--ink-2);
+      text-decoration: none;
+      cursor: pointer;
     }
-    .btn:hover { background: #efece4; }
-    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-dark:hover { background: #2d313b; }
+    .nav-strip a:hover, .nav-strip button:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .sheet {
-      max-width: 980px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 26px;
-      box-shadow: 0 4px 20px rgba(24, 26, 31, 0.06);
+      padding: 40px 48px 42px;
+      box-shadow: 0 1px 3px rgba(26, 27, 31, 0.06);
     }
-    .header {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 9px;
-      margin-bottom: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
+    header.doc-head {
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
     }
-    .kicker { font-size: 10.6px; font-weight: 700; letter-spacing: 0.06em; color: var(--impact); margin-bottom: 2px; }
-    h1 { font-family: var(--serif); font-size: 19px; margin: 0 0 3px; line-height: 1.26; }
-    .sub { color: var(--ink-2); font-size: 11.8px; margin: 0; }
-    .meta-tag { font-family: var(--mono); font-size: 10.2px; color: var(--ink-3); text-align: right; white-space: nowrap; }
-    .ledger {
-      background: #f8f6f0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 11px;
-      margin-bottom: 10px;
-      font-size: 11.5px;
+    h1 {
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
     }
-    .verdict {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-bd);
-      border-left: 4px solid var(--warn);
-      border-radius: 6px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+    .lead-sub {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13.8px;
     }
-    .verdict-lbl { font-size: 10.5px; font-weight: 700; color: var(--warn); margin-bottom: 3px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .kpi { border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; background: #fbfaf7; }
-    .kpi-l { font-size: 10.2px; font-weight: 700; color: var(--ink-3); }
-    .kpi-v { font-family: var(--mono); font-size: 15.5px; font-weight: 700; margin: 2px 0; }
-    .kpi-s { font-size: 10.5px; color: var(--ink-2); line-height: 1.36; }
-    h2 { font-family: var(--serif); font-size: 13.5px; margin: 0 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
-    .charts-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-    .chart-box { border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; background: #fff; break-inside: avoid; }
-    .chart-box svg { display: block; width: 100%; height: auto; }
-    .table-wrap { overflow-x: auto; margin-bottom: 11px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
-    th, td { padding: 4.5px 6px; border-bottom: 1px solid #ece7dd; text-align: left; }
-    th { background: #f8f6f0; font-size: 10px; color: var(--ink-3); font-weight: 700; white-space: nowrap; }
-    th.num, td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    td.arm-col { text-align: left; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: normal; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-    .box { border: 1px solid var(--border); border-radius: 6px; padding: 8px 11px; background: #fbfaf7; font-size: 11.4px; break-inside: avoid; }
-    .box.alert-box { background: var(--alert-bg); border-color: var(--alert-bd); }
-    .box-tag { font-size: 10.5px; font-weight: 700; margin-bottom: 3px; }
-    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-    .foot { border-top: 1px solid var(--border); padding-top: 8px; font-size: 11px; color: var(--ink-2); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; break-inside: avoid; }
-    ul { margin: 3px 0 0; padding-left: 15px; }
-    li + li { margin-top: 2px; }
-    @media (max-width: 900px) {
-      .sheet { padding: 16px 16px; }
-      table { font-size: 10.3px; }
-      th, td { padding: 4px 5px; }
+    p { margin: 0 0 13px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #f5f3ee;
+      padding: 1px 4px;
+      border-radius: 2px;
     }
-    @media (max-width: 760px) {
-      body { padding: 10px; }
-      .sheet { padding: 14px 13px; }
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-      .charts-2, .two-col, .foot { grid-template-columns: 1fr; }
-      .meta-tag { text-align: left; }
+    .specimen {
+      margin: 0 0 18px;
+      padding: 12px 0 12px 16px;
+      border-left: 2px solid var(--rule-strong);
+      color: var(--ink);
     }
-    @page { size: auto; margin: 8mm; }
+    .specimen p:last-child { margin-bottom: 0; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.35;
+      font-weight: 700;
+      margin: 24px 0 9px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin: 22px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      break-inside: avoid;
+    }
+    figure { margin: 0; break-inside: avoid; }
+    figcaption {
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      margin-top: 6px;
+    }
+    .fig-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    figure svg { display: block; width: 100%; height: auto; }
+    .table-wrap {
+      margin: 18px 0 20px;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.6px;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    th, td {
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #ebe7de;
+    }
+    thead th {
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .note-row td { color: var(--ink-2); }
+    .method {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      break-inside: avoid;
+    }
+    .method h2 {
+      border-top: none;
+      margin: 0 0 7px;
+      padding-top: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    @media (max-width: 720px) {
+      body { padding: 12px 10px 28px; font-size: 13.8px; }
+      .sheet { padding: 24px 18px 28px; }
+      h1 { font-size: 20px; }
+      .figures { grid-template-columns: 1fr; gap: 20px; }
+      table { font-size: 11.6px; }
+      th, td { padding: 6px 5px; }
+      th.num, td.num { font-size: 11px; }
+    }
+    @page { size: auto; margin: 12mm; }
     @media print {
-      body { background: #fff; padding: 0; font-size: 9.4px; line-height: 1.35; }
-      .toolbar { display: none !important; }
-      .sheet { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-      .header { padding-bottom: 5px; margin-bottom: 7px; }
-      h1 { font-size: 15.8px; }
-      h2 { font-size: 11.5px; margin-bottom: 3px; }
-      .ledger, .verdict, .kpis, .charts-2, .table-wrap, .two-col { margin-bottom: 6px; }
-      .ledger, .verdict { padding: 5px 9px; }
-      .kpi { padding: 4px 7px; }
-      .kpi-v { font-size: 13px; }
-      .chart-box { padding: 5px 7px; }
-      table { font-size: 9.2px; }
-      th, td { padding: 2.8px 4.5px; }
-      .box { padding: 5px 8px; font-size: 9.4px; }
-      .foot { padding-top: 5px; font-size: 9px; }
-      .charts-2, .two-col, .verdict, .kpis, .table-wrap { break-inside: avoid; }
+      body { background: #fff; padding: 0; font-size: 10.2pt; line-height: 1.48; }
+      .nav-strip { display: none !important; }
+      .sheet { max-width: 100%; padding: 0; box-shadow: none; }
+      header.doc-head { padding-bottom: 9px; margin-bottom: 12px; }
+      h1 { font-size: 16.5pt; margin-bottom: 4px; }
+      .lead-sub { font-size: 9.8pt; }
+      p { margin-bottom: 7px; }
+      .specimen { margin-bottom: 10px; padding: 6px 0 6px 11px; }
+      h2 { font-size: 11.8pt; margin: 13px 0 5px; padding-top: 8px; }
+      .figures { margin: 11px 0; padding: 10px 0; gap: 18px; }
+      figcaption { font-size: 8.6pt; }
+      .table-wrap { margin: 10px 0; }
+      table { font-size: 8.8pt; }
+      th, td { padding: 4px 5px; }
+      th.num, td.num { font-size: 8.4pt; }
+      .method { margin-top: 12px; padding-top: 8px; font-size: 9pt; line-height: 1.45; }
+      .method h2 { font-size: 10.5pt; }
+    }
+    h1, h2 { text-wrap: balance; }
+    .brand { font: 700 17px/1.25 var(--serif); margin-bottom: 7px; color: var(--spruce); }
+    .nav-strip { row-gap: 8px; flex-wrap: wrap; }
+    .nav-left { gap: 8px 16px; }
+    .nav-right { display: flex; gap: 14px; align-items: center; }
+    .method { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+    .method a { color: var(--spruce); text-underline-offset: 3px; }
+    .notes strong { margin-right: .4em; }
+    .notes p { margin-bottom: 8px; }
+    .lead-sub { line-height: 1.55; }
+    .highlight { color: var(--spruce); font-size: 13.5px; }
+    .sheet > h2:first-of-type { border: none; padding-top: 0; }
+    .figures { border-bottom: none; padding-bottom: 0; }
+    .num { vertical-align: middle; }
+    tbody tr:nth-last-child(-n+2) { background: #f2f6f3; }
+    @media (max-width: 450px) {
+      .nav-left,.nav-right { gap: 10px; }
+      .nav-strip { font-size: 12px; }
+      .nav-strip button { display: none; }
+      th.num, td.num { font-size: 10.5px; }
+      .method-name { overflow-wrap: anywhere; }
+    }
+    @page { size: A4; margin: 13mm 15mm; }
+    @media print {
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      html,body { overflow: visible; }
+      body { font-size: 9.8pt; line-height: 1.45; }
+      .brand { font-size: 11pt; margin-bottom: 3px; }
+      .highlight { font-size: 9.4pt; }
+      .figures { grid-template-columns: 1fr 1fr; }
+      .table-wrap { overflow: visible; }
+      h2 { margin-top: 11px; padding-top: 7px; }
+      .method, .notes p { font-size: 9.2pt; }
+      .notes p { margin-bottom: 5px; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <a class="btn btn-dark" href="index.html?lang=zh">← 打开交互研究页面（中文）</a>
-      <a class="btn" href="brief-en.html">English Brief</a>
+  <nav class="nav-strip" aria-label="Retain">
+    <div class="nav-left">
+      <a href="index.html?lang=zh">← 交互演示</a>
+      <a href="brief-en.html" lang="en">English</a>
+      <a href="retain-technical-report.pdf">研究报告</a>
     </div>
-    <button type="button" class="btn" onclick="window.print()">打印 / 导出 PDF</button>
-  </div>
-
+    <div class="nav-right">
+      <a href="brief-zh.pdf">PDF</a>
+      <button type="button" onclick="window.print()">打印</button>
+    </div>
+  </nav>
   <article class="sheet">
-    <header class="header">
-      <div>
-        <div class="kicker">Retain（第一、二阶段）· 教授速览研究简报</div>
-        <h1>100 道构造题上的规格约定对齐、修复反馈拆解与低预算回归检出实证</h1>
-        <p class="sub">6 本地 Q4_K_M 模型（贪婪，种子 2027）· 一期 40 题 + 二期 60 省略约定新题 · 75 项单测通过 · 35 份结果逐字节重现。</p>
-      </div>
-      <div class="meta-tag">
-        快照：2026-12-21<br>
-        构造题实证 · 非预注册<br>
-        人工审查：未录入
-      </div>
+    <header class="doc-head">
+      <div class="brand">Retain</div>
+      <h1>旧功能保住了，新要求改对了吗？</h1>
+      <p class="lead-sub">模型改完一段 Python 代码，我们分别检查新要求和原本正常的功能。</p>
     </header>
-
-    <div class="ledger">
-      <strong>去重样本总账（两批分层不混算）：</strong> 累计 <span class="mono">4,896</span> 份首答 = 一期 <span class="mono">1,428</span> + 二期新增 <span class="mono">3,468</span>（A 882、AX 126、B 1,440 自然链 + 360 澄清分叉、C 660；一期 <span class="mono">378</span> 份修复复用不重计）。SR-Eval 外部试点独立。
-    </div>
-
-    <section class="verdict">
-      <div class="verdict-lbl">核心实证发现（突出第二阶段新发现、新题迁移未复现与一期保留证据）</div>
-      <strong>1. 规格约定对齐（二期 B，分清 360 / 288 / 234 对分母）：</strong> 首轮补一句澄清后，全部 <strong>360 对</strong>指定约定全通过由 <strong>103 → 207</strong>（+28.89 pp [+21.94, +35.83]）。48 道非字典题（<strong>288 对</strong>）中，指定约定由 <strong>80 → 159</strong>（+27.43 pp），而<strong>任一完整解释</strong>仅 <strong>167 → 171</strong>（+1.39 pp [-4.51, +7.64]，不确定；不可逐条挑标签，澄清后仅符备选仍算违背）。排除 9 道种子已通过题（<strong>234 对</strong>）：指定 <strong>68 → 122</strong> vs. 任一完整 <strong>128 → 128</strong>（0.00 pp [-6.41, +6.84]）。<br>
-      <strong>2. 反馈主比较未在新题整体复现（原组 A 126 对 vs. 迁移 C 55 题）：</strong> “输入+预期”加实际表现（<strong>I+E → I+E+O</strong>）在原组 A 使严格恢复由 <strong>14 → 33 / 126</strong>（+15.08 pp [+3.74, +27.21]；全测通过 <code>clean</code> 9 → 14；字典属性错误占净增 19 中 14 次，删去相关 4 题剩 12 → 17 / 100）。迁移组 C（55 新题，每题最多取 1）同一主比较仅 <strong>11 → 12</strong>（+1.82 pp [-7.27, +10.91]；去掉字典题均为 <strong>7/43</strong>），未能确认整体提升，亦不能宣称等效。<br>
-      <strong>3. 低预算回归检出（k = 3，一期 + 二期自然链）：</strong> 覆盖多样性对均匀随机在一期（<strong>137 vs. 134.72 / 167</strong>，+1.37 pp [-3.90, +7.09]）与二期 1,440 次自然链（<strong>222 vs. 232.98 / 267</strong>，1,359 有历史，-4.11 pp [-10.83, +1.56]）均无可靠领先。
-    </section>
-
-    <section class="kpis">
-      <div class="kpi">
-        <div class="kpi-l">双约定对照 (288 对)</div>
-        <div class="kpi-v" style="color:#2563eb;">80→159 vs 167→171</div>
-        <div class="kpi-s">360 全部：103→207 · 234 剔除 9 题：68→122 vs 128→128</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">反馈原组 A vs 迁移 C</div>
-        <div class="kpi-v" style="color:#0f766e;">14→33 vs 11→12</div>
-        <div class="kpi-s">I+E→I+E+O 严格恢复 · C 去字典 7/43 vs 7/43 · A 全过 9→14</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">自然链回归数</div>
-        <div class="kpi-v" style="color:#b91c1c;">167 / 267</div>
-        <div class="kpi-s">一期 167/901 (11 静默) · 二期 267/1,359 (29 静默)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">复现包校验</div>
-        <div class="kpi-v" style="color:#047857;">75 / 35</div>
-        <div class="kpi-s">75 项单测通过 · 23 一期 + 12 二期文件逐字节一致</div>
-      </div>
-    </section>
-
-    <section class="charts-2">
-      <div class="chart-box">
-        <h2>A. 二期 B 双约定口径分布（48 非字典题，288 对）</h2>
-        <div id="briefAlignZh"></div>
-      </div>
-      <div class="chart-box">
-        <h2>B. 主比较 I+E → I+E+O：原组 A (126) vs. 迁移 C (55)</h2>
-        <div id="briefFbZh"></div>
-      </div>
-    </section>
-
-    <section class="table-wrap">
-      <h2>核心定量汇总（第二阶段主比较与第一阶段保留基线）</h2>
+    <div class="specimen"><p>一个数字格式化函数把 <code>-123</code> 写成了 <code>-,123</code>。模型给出四份修改。选中的那份保住了原来正确的 18 个结果，也留下了那个多余的逗号。该修的 12 个输入，一个也没修好。</p></div>
+    <h2>回归少了 50 组，为什么全部通过的只多了 6 组？</h2>
+    <p>我们从 30 个仓库中选出 261 次 Python 函数修改，让两个模型各写四份答案，共 522 组。每组先用一个新样例和最多十条旧测试挑出一份，再换一批输入检验。</p>
+    <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>实验模块 / 分层 / 分母</th>
-            <th class="num">n（题数）</th>
-            <th>条件与口径结果</th>
-            <th class="num">差值 (pp)</th>
-            <th class="num">95% 任务区间 (pp)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="background:#f8f6f0;font-weight:700;">
-            <td>二期 B · 全部 60 新题（指定全过）</td>
-            <td class="num">360 (60)</td>
-            <td class="arm-col">原 103 → 澄 207（旧失 94→83；静默 16→27）</td>
-            <td class="num">+28.89</td>
-            <td class="num" style="color:#0f766e;">[+21.94, +35.83]</td>
-          </tr>
-          <tr>
-            <td><strong>二期 B · 48 非字典题（指定 vs 任一）</strong></td>
-            <td class="num"><strong>288 (48)</strong></td>
-            <td class="arm-col"><strong>指定 80→159 (+27.4) · 任一 167→171（61/87 转向）</strong></td>
-            <td class="num"><strong>任一 +1.39</strong></td>
-            <td class="num" style="color:#92400e;"><strong>[-4.51, +7.64]</strong></td>
-          </tr>
-          <tr>
-            <td>二期 B · 剔除 9 道种子通过题</td>
-            <td class="num">234 (39)</td>
-            <td class="arm-col">指定 68→122 (+23.1) · 任一 128→128（双向各 21）</td>
-            <td class="num">任一 0.00</td>
-            <td class="num" style="color:#92400e;">[-6.41, +6.84]</td>
-          </tr>
-          <tr>
-            <td>二期 A · 原组反馈（I+E → I+E+O 严格）</td>
-            <td class="num">126 (35)</td>
-            <td class="arm-col">14→33（全过 9→14；删相关 4 题 12→17 / 100）</td>
-            <td class="num">+15.08</td>
-            <td class="num" style="color:#0f766e;">[+3.74, +27.21]</td>
-          </tr>
-          <tr style="background:#fef2f2;">
-            <td><strong>二期 C · 新题迁移（I+E → I+E+O 严格）</strong></td>
-            <td class="num"><strong>55 (55)</strong></td>
-            <td class="arm-col"><strong>11→12（全过 5→6；约定句 11/9；去字典 7/43 vs 7/43）</strong></td>
-            <td class="num"><strong>+1.82</strong></td>
-            <td class="num" style="color:#92400e;"><strong>[-7.27, +10.91]</strong></td>
-          </tr>
-          <tr>
-            <td>回归检出 k = 3 · 一期 (40) 与二期链 (60)</td>
-            <td class="num">167 / 267</td>
-            <td class="arm-col">一期 多样 137 vs 随机 134.72 · 二期 多样 222 vs 随机 232.98</td>
-            <td class="num">+1.37 / -4.11</td>
-            <td class="num" style="color:#92400e;">区间均含零</td>
-          </tr>
+        <thead><tr><th>选择方法</th><th class="num">全部通过</th><th class="num">出现回归</th></tr></thead>
+        <tbody><tr><td class="method-name">直接取第一份</td><td class="num">140</td><td class="num">223</td></tr>
+        <tr><td class="method-name">只看新样例</td><td class="num">181</td><td class="num">201</td></tr>
+        <tr><td class="method-name">先看新样例，再数失败的旧测试</td><td class="num">188</td><td class="num">148</td></tr>
+        <tr><td class="method-name">RetainGuard 按执行路径给失败项加权</td><td class="num">187</td><td class="num">151</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section class="two-col">
-      <div class="box">
-        <div class="box-tag" style="color:#2563eb;">二期下标示例 · t2-insert-mark（评分后抽样）</div>
-        输入 <span class="mono">("ab", "*", {"pos": 1})</span>：0 起始得 <span class="mono">"a*b"</span>，1 起始得 <span class="mono">"*ab"</span>。未澄清下 <strong>6/6</strong> 模型通过 0 起始测试（含旧测）；指定 1 起始后 <strong>4/6</strong> 转向指定约定，<strong>2/6</strong> 仍符合 0 起始（算违背澄清要求）。
-      </div>
-      <div class="box alert-box">
-        <div class="box-tag" style="color:#b91c1c;">一期保留案例与控制 · word-wrap T1 及探针</div>
-        <strong>Qwen3-8B · word-wrap T1：</strong> 6/6 新测全过，2/13 旧测退化（<span class="mono">[] → [""]</span>）。保留一期检验：54 份字典诊断（27 例笼统 1→15 vs 完整 18；99 例 13/11/15）、36 例前澄清（14→3）、1,920 探针（173/173 全过；单列 +5 退化；一期加强修复 12/14/33）。
-      </div>
-    </section>
-
-    <footer class="foot">
-      <div>
-        <strong>核心限定与可比性说明：</strong>
-        <ul>
-          <li>构造题结果不可混算两批比率，也不可外推至真实软件开发。</li>
-          <li>原组 A 与迁移 C 在模型占比（C 中 Mistral-7B 占 29/55）、抽样与任务分布上均不同；C 既未确认整体提升，也不可宣称等效。</li>
-          <li>备选约定由 AI 构造且未经人审，不代表识别了模型真实意图。</li>
-        </ul>
-      </div>
-      <div>
-        <strong>复现校验与人工审查边界：</strong>
-        <ul>
-          <li><code>dist/retain-phase2-replay.zip</code> 逐字节重现全部 35 份结果、75 项单测通过（含对 3 份 Mistral-7B <code>t2-spelling</code> 迁移答案的 <code>random.seed(2027)</code> 客体初始化修正，终点不变）。</li>
-          <li>注：原组 A 主比较 I+E→I+E+O（14→33）与一期笼统→完整计数巧合相同，配对与区间不同。</li>
-          <li>人工审查（<code>research/review/</code>）留待用户完成，未录入。</li>
-        </ul>
-      </div>
+    </div>
+    <p>从只看新样例换成 RetainGuard，回归从 201 组降到 151 组。这 50 组里，<strong>8 组全部通过</strong>，40 组的输出和旧版完全一样，2 组还有漏改。另有 2 组从通过变为未通过，净增 <strong>6 组</strong>。</p>
+    <p class="highlight">在输出完全没变的 40 组里，每组的四份答案都没通过那个新样例。</p>
+    <h2>只改一个分支，另一个会跟着变吗？</h2>
+    <p>假设简介可以用问号结尾，标题仍要补句号。我们让六个模型在 30 道题上做这类局部修改。把共用的返回逻辑分开写后，720 对修改中，误改另一边的次数从 <strong>123 次降到 54 次</strong>。</p>
+    <div class="figures">
+      <figure>
+        <div class="fig-title">只改一个分支</div>
+        <svg viewBox="0 0 322 68" role="img" aria-label="共用返回逻辑 313/720, 分开返回 399/720"><text x="0" y="14" font-size="11.7" fill="#484e58">共用返回逻辑</text>
+          <text x="246" y="14" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">313/720</text>
+          <text x="322" y="14" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">43.5%</text>
+          <rect x="0" y="21" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="21" width="139.98" height="7" fill="#7c828c"/><text x="0" y="51" font-size="11.7" fill="#484e58">分开返回</text>
+          <text x="246" y="51" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">399/720</text>
+          <text x="322" y="51" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">55.4%</text>
+          <rect x="0" y="58" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="58" width="178.44" height="7" fill="#175c55"/></svg>
+        <figcaption>全部通过的比例提高了 11.94 个百分点。</figcaption>
+      </figure>
+      <figure>
+        <div class="fig-title">两个分支都改</div>
+        <svg viewBox="0 0 322 68" role="img" aria-label="共用返回逻辑 196/360, 分开返回 198/360"><text x="0" y="14" font-size="11.7" fill="#484e58">共用返回逻辑</text>
+          <text x="246" y="14" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">196/360</text>
+          <text x="322" y="14" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">54.4%</text>
+          <rect x="0" y="21" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="21" width="175.31" height="7" fill="#7c828c"/><text x="0" y="51" font-size="11.7" fill="#484e58">分开返回</text>
+          <text x="246" y="51" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">198/360</text>
+          <text x="322" y="51" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">55.0%</text>
+          <rect x="0" y="58" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="58" width="177.10" height="7" fill="#175c55"/></svg>
+        <figcaption>全部通过的比例提高了 0.56 个百分点。</figcaption>
+      </figure>
+    </div>
+    <h2>写清需求、补上报错，会有什么变化？</h2>
+    <div class="notes">
+      <p><strong>写清约定</strong> 在 48 道题的 288 组对照中，写明下标从几开始等约定后，符合指定规则的从 80 份增到 159 份。按任一完整规则评分，通过数从 167 增到 171。</p>
+      <p><strong>修复反馈</strong> 先期 126 例中，补上实际输出或报错后多修好 19 例，其中 14 例涉及字典取值报错。换到 55 个新例子，只多修好 1 例。</p>
+      <p><strong>更新旧测试</strong> 规则改变后，沿用旧测试会把 144 份修改中的 96 份标成回归。只查仍然有效的要求，有 28 份出现回归。</p>
+    </div>
+    <footer class="method">
+      <span>历史修改使用 Qwen3-4B 和 Phi-4-mini。构造题共测试六个模型。</span><a href="https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing">代码与数据</a>
     </footer>
   </article>
-
-  <script src="data.js"></script>
-  <script>
-    (function () {
-      const D = window.RETAIN_DATA;
-      if (!D) return;
-      const oc = D.phase2.alternatives.all.counts.original;
-      const cc = D.phase2.alternatives.all.counts.clarified;
-      const W = 450, H = 166, pad = { top: 26, right: 14, bottom: 18, left: 66 };
-      const cw = W - pad.left - pad.right;
-      const cats = [
-        ['intended', '#0f766e', '指定约定'],
-        ['alternative', '#d97706', '仅备选'],
-        ['neither', '#94a3b8', '均未符'],
-        ['prior_loss', '#dc2626', '失旧测']
-      ];
-      let svg = `<svg viewBox="0 0 ${W} ${H}">`;
-      cats.forEach(([k, col, lbl], i) => {
-        const lx = pad.left + i * 92;
-        svg += `<rect x="${lx}" y="4" width="9" height="9" rx="2" fill="${col}"/>`;
-        svg += `<text x="${lx + 12}" y="12" font-size="9.2" font-weight="600" fill="#464d59">${lbl}</text>`;
-      });
-      [['原始', oc, pad.top + 6], ['澄清后', cc, pad.top + 64]].forEach(([lbl, obj, y]) => {
-        svg += `<text x="${pad.left - 7}" y="${y + 19}" text-anchor="end" font-size="10.2" font-weight="700" fill="#181a1f">${lbl}</text>`;
-        let x = pad.left;
-        cats.forEach(([k, col]) => {
-          const bw = cw * (obj[k] / 288);
-          svg += `<rect x="${x.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="28" fill="${col}" opacity="0.9"/>`;
-          if (bw >= 20) svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${y + 18}" text-anchor="middle" font-size="9.8" font-weight="700" font-family="Consolas,monospace" fill="#fff">${obj[k]}</text>`;
-          x += bw;
-        });
-        const ew = cw * (obj.either / 288);
-        svg += `<line x1="${pad.left}" y1="${y + 33}" x2="${(pad.left + ew).toFixed(1)}" y2="${y + 33}" stroke="#181a1f" stroke-width="1.2"/>`;
-        svg += `<text x="${(pad.left + ew / 2).toFixed(1)}" y="${y + 44}" text-anchor="middle" font-size="9" font-weight="700" fill="#181a1f">任一完整约定：${obj.either}/288 (${(100 * obj.either / 288).toFixed(1)}%)</text>`;
-      });
-      svg += `</svg>`;
-      document.getElementById('briefAlignZh').innerHTML = svg;
-
-      const fa = D.phase2.feedback, fc = D.phase2.transfer;
-      const sNo4 = D.phase2.secondarySensitivity.find(x => x.label === 'A excluding every edit from those tasks');
-      const sCNoM = D.phase2.secondarySensitivity.find(x => x.label === 'C no mapping');
-      const rows = [
-        { lbl: '原组 A 严格 (126)',    d: fa.paired.concrete_minus_input_expected.delta_pp, ci: fa.paired.concrete_minus_input_expected.ci95_pp, c: '#0f766e' },
-        { lbl: '原组 A 删4题 (100)',   d: sNo4.delta_pp, ci: sNo4.ci95_pp, c: '#0f766e' },
-        { lbl: '原组 A 全通过 (126)',  d: 3.968, ci: [-0.781, 9.649], c: '#2563eb' },
-        { lbl: '迁移 C 严格 (55)',     d: fc.paired.concrete_minus_input_expected.delta_pp, ci: fc.paired.concrete_minus_input_expected.ci95_pp, c: '#c2410c' },
-        { lbl: '迁移 C 去字典 (43)',   d: sCNoM.delta_pp, ci: sCNoM.ci95_pp, c: '#c2410c' }
-      ];
-      const W2 = 450, rH = 24, p2 = { top: 8, right: 108, bottom: 26, left: 126 };
-      const H2 = p2.top + p2.bottom + rows.length * rH;
-      const cw2 = W2 - p2.left - p2.right;
-      const xs = v => p2.left + cw2 * (v + 12) / 44;
-      let s2 = `<svg viewBox="0 0 ${W2} ${H2}">`;
-      [-10, 0, 10, 20, 30].forEach(tk => {
-        const x = xs(tk);
-        s2 += `<line x1="${x.toFixed(1)}" y1="${p2.top}" x2="${x.toFixed(1)}" y2="${H2 - p2.bottom}" stroke="${tk === 0 ? '#181a1f' : '#ece7dd'}" stroke-width="${tk === 0 ? 1.4 : 1}" ${tk === 0 ? 'stroke-dasharray="3 3"' : ''}/>`;
-        s2 += `<text x="${x.toFixed(1)}" y="${H2 - 10}" text-anchor="middle" font-size="9" fill="#6c7380" font-family="Consolas,monospace">${tk > 0 ? '+' + tk : tk}</text>`;
-      });
-      rows.forEach((r, i) => {
-        const cy = p2.top + i * rH + rH / 2;
-        const span = r.ci[0] <= 0 && r.ci[1] >= 0;
-        s2 += `<text x="${p2.left - 7}" y="${cy + 3.5}" text-anchor="end" font-size="9.5" fill="#181a1f">${r.lbl}</text>`;
-        s2 += `<line x1="${xs(r.ci[0]).toFixed(1)}" y1="${cy}" x2="${xs(r.ci[1]).toFixed(1)}" y2="${cy}" stroke="${r.c}" stroke-width="2.1"/>`;
-        s2 += `<circle cx="${xs(r.d).toFixed(1)}" cy="${cy}" r="3.6" fill="${span ? '#fff' : r.c}" stroke="${r.c}" stroke-width="1.8"/>`;
-        s2 += `<text x="${W2 - p2.right + 6}" y="${cy + 3.5}" font-size="9" font-family="Consolas,monospace" fill="${span ? '#92400e' : r.c}">${r.d >= 0 ? '+' : ''}${r.d.toFixed(1)} [${r.ci[0].toFixed(1)},${r.ci[1].toFixed(1)}]</text>`;
-      });
-      s2 += `</svg>`;
-      document.getElementById('briefFbZh').innerHTML = s2;
-    })();
-  </script>
 </body>
 </html>

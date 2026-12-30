@@ -3,382 +3,319 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retain (Phase 1 &amp; 2) — Executive Research Brief (EN)</title>
+  <title>Retain · The old tests pass. Did the edit work?</title>
   <style>
     :root {
-      --bg: #f6f4ef;
+      --desk: #f3f1ec;
       --paper: #ffffff;
-      --ink: #181a1f;
-      --ink-2: #464d59;
-      --ink-3: #6c7380;
-      --border: #dfd9ce;
-      --impact: #0f766e;
-      --diverse: #2563eb;
-      --random: #64748b;
-      --recent: #c2410c;
-      --warn: #92400e;
-      --warn-bg: #fffbeb;
-      --warn-bd: #fde68a;
-      --alert: #b91c1c;
-      --alert-bg: #fef2f2;
-      --alert-bd: #fecaca;
-      --serif: "Georgia", "Palatino Linotype", serif;
-      --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      --mono: "Cascadia Code", "Consolas", monospace;
+      --ink: #1a1b1f;
+      --ink-2: #484e58;
+      --ink-3: #717782;
+      --rule: #ddd8ce;
+      --rule-strong: #1a1b1f;
+      --spruce: #175c55;
+      --rust: #b34a26;
+      --slate: #2f558c;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: clip; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
-      margin: 0;
-      padding: 18px;
-      background: var(--bg);
+      background: var(--desk);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 12.4px;
-      line-height: 1.45;
+      font-size: 14px;
+      line-height: 1.62;
+      padding: 24px 18px 40px;
+      -webkit-font-smoothing: antialiased;
     }
-    .toolbar {
-      max-width: 980px;
-      margin: 0 auto 12px;
+    .nav-strip {
+      max-width: 780px;
+      margin: 0 auto 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
     }
-    .btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 600; padding: 6px 12px;
-      border-radius: 6px; border: 1px solid #c7c0b3;
-      background: #fff; color: var(--ink); text-decoration: none; cursor: pointer;
+    .nav-left { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-strip a, .nav-strip button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--ink-2);
+      text-decoration: none;
+      cursor: pointer;
     }
-    .btn:hover { background: #efece4; }
-    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-dark:hover { background: #2d313b; }
+    .nav-strip a:hover, .nav-strip button:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .sheet {
-      max-width: 980px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 26px;
-      box-shadow: 0 4px 20px rgba(24, 26, 31, 0.06);
+      padding: 40px 48px 42px;
+      box-shadow: 0 1px 3px rgba(26, 27, 31, 0.06);
     }
-    .header {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 9px;
-      margin-bottom: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
+    header.doc-head {
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
     }
-    .kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--impact); margin-bottom: 2px; }
-    h1 { font-family: var(--serif); font-size: 19.5px; margin: 0 0 3px; line-height: 1.22; }
-    .sub { color: var(--ink-2); font-size: 11.8px; margin: 0; }
-    .meta-tag { font-family: var(--mono); font-size: 10.2px; color: var(--ink-3); text-align: right; white-space: nowrap; }
-    .ledger {
-      background: #f8f6f0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 11px;
-      margin-bottom: 10px;
-      font-size: 11.5px;
+    h1 {
+      font-family: var(--serif);
+      font-size: 23.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
     }
-    .verdict {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-bd);
-      border-left: 4px solid var(--warn);
-      border-radius: 6px;
-      padding: 9px 12px;
-      margin-bottom: 12px;
+    .lead-sub {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13.8px;
     }
-    .verdict-lbl { font-size: 10.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warn); margin-bottom: 3px; }
-    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .kpi { border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; background: #fbfaf7; }
-    .kpi-l { font-size: 9.8px; font-weight: 700; text-transform: uppercase; color: var(--ink-3); }
-    .kpi-v { font-family: var(--mono); font-size: 15.5px; font-weight: 700; margin: 2px 0; }
-    .kpi-s { font-size: 10.5px; color: var(--ink-2); line-height: 1.34; }
-    h2 { font-family: var(--serif); font-size: 13.5px; margin: 0 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
-    .charts-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
-    .chart-box { border: 1px solid var(--border); border-radius: 7px; padding: 9px 11px; background: #fff; break-inside: avoid; }
-    .chart-box svg { display: block; width: 100%; height: auto; }
-    .table-wrap { overflow-x: auto; margin-bottom: 11px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
-    th, td { padding: 4.5px 6px; border-bottom: 1px solid #ece7dd; text-align: left; }
-    th { background: #f8f6f0; font-size: 9.8px; text-transform: uppercase; color: var(--ink-3); font-weight: 700; white-space: nowrap; }
-    th.num, td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    td.arm-col { text-align: left; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: normal; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
-    .box { border: 1px solid var(--border); border-radius: 6px; padding: 8px 11px; background: #fbfaf7; font-size: 11.4px; break-inside: avoid; }
-    .box.alert-box { background: var(--alert-bg); border-color: var(--alert-bd); }
-    .box-tag { font-size: 10.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
-    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-    .foot { border-top: 1px solid var(--border); padding-top: 8px; font-size: 11px; color: var(--ink-2); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; break-inside: avoid; }
-    ul { margin: 3px 0 0; padding-left: 15px; }
-    li + li { margin-top: 2px; }
-    @media (max-width: 900px) {
-      .sheet { padding: 16px 16px; }
-      table { font-size: 10.4px; }
-      th, td { padding: 4px 5px; }
+    p { margin: 0 0 12px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: #f5f3ee;
+      padding: 1px 4px;
+      border-radius: 2px;
     }
-    @media (max-width: 760px) {
-      body { padding: 10px; }
-      .sheet { padding: 14px 13px; }
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-      .charts-2, .two-col, .foot { grid-template-columns: 1fr; }
-      .meta-tag { text-align: left; }
+    .specimen {
+      margin: 0 0 18px;
+      padding: 12px 0 12px 16px;
+      border-left: 2px solid var(--rule-strong);
+      color: var(--ink);
     }
-    @page { size: auto; margin: 8mm; }
+    .specimen p:last-child { margin-bottom: 0; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.32;
+      font-weight: 700;
+      margin: 24px 0 9px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin: 22px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      break-inside: avoid;
+    }
+    figure { margin: 0; break-inside: avoid; }
+    figcaption {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      margin-top: 6px;
+    }
+    .fig-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    figure svg { display: block; width: 100%; height: auto; }
+    .table-wrap {
+      margin: 18px 0 20px;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    th, td {
+      padding: 6.5px 6px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #ebe7de;
+    }
+    thead th {
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 11.4px;
+    }
+    .note-row td { color: var(--ink-2); }
+    .method {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.6px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      break-inside: avoid;
+    }
+    .method h2 {
+      border-top: none;
+      margin: 0 0 7px;
+      padding-top: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    @media (max-width: 720px) {
+      body { padding: 12px 10px 28px; font-size: 13.6px; }
+      .sheet { padding: 24px 18px 28px; }
+      h1 { font-size: 19.5px; }
+      .figures { grid-template-columns: 1fr; gap: 20px; }
+      table { font-size: 11.4px; }
+      th, td { padding: 6px 5px; }
+      th.num, td.num { font-size: 10.8px; }
+    }
+    @page { size: auto; margin: 12mm; }
     @media print {
-      body { background: #fff; padding: 0; font-size: 9.4px; line-height: 1.32; }
-      .toolbar { display: none !important; }
-      .sheet { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-      .header { padding-bottom: 5px; margin-bottom: 7px; }
-      h1 { font-size: 15.8px; }
-      h2 { font-size: 11.5px; margin-bottom: 3px; }
-      .ledger, .verdict, .kpis, .charts-2, .table-wrap, .two-col { margin-bottom: 6px; }
-      .ledger, .verdict { padding: 5px 9px; }
-      .kpi { padding: 4px 7px; }
-      .kpi-v { font-size: 13px; }
-      .chart-box { padding: 5px 7px; }
-      table { font-size: 9.2px; }
-      th, td { padding: 2.8px 4.5px; }
-      .box { padding: 5px 8px; font-size: 9.4px; }
-      .foot { padding-top: 5px; font-size: 9px; }
-      .charts-2, .two-col, .verdict, .kpis, .table-wrap { break-inside: avoid; }
+      body { background: #fff; padding: 0; font-size: 9.8pt; line-height: 1.44; }
+      .nav-strip { display: none !important; }
+      .sheet { max-width: 100%; padding: 0; box-shadow: none; }
+      header.doc-head { padding-bottom: 8px; margin-bottom: 11px; }
+      h1 { font-size: 15.8pt; margin-bottom: 4px; }
+      .lead-sub { font-size: 9.5pt; }
+      p { margin-bottom: 6.5px; }
+      .specimen { margin-bottom: 10px; padding: 6px 0 6px 11px; }
+      h2 { font-size: 11.5pt; margin: 12px 0 5px; padding-top: 8px; }
+      .figures { margin: 10px 0; padding: 9px 0; gap: 18px; }
+      figcaption { font-size: 8.4pt; }
+      .table-wrap { margin: 9px 0; }
+      table { font-size: 8.6pt; }
+      th, td { padding: 3.8px 5px; }
+      th.num, td.num { font-size: 8.2pt; }
+      .method { margin-top: 11px; padding-top: 8px; font-size: 8.8pt; line-height: 1.42; }
+      .method h2 { font-size: 10.2pt; }
+    }
+    h1, h2 { text-wrap: balance; }
+    .brand { font: 700 17px/1.25 var(--serif); margin-bottom: 7px; color: var(--spruce); }
+    .nav-strip { row-gap: 8px; flex-wrap: wrap; }
+    .nav-left { gap: 8px 16px; }
+    .nav-right { display: flex; gap: 14px; align-items: center; }
+    .method { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; }
+    .method a { color: var(--spruce); text-underline-offset: 3px; }
+    .notes strong { margin-right: .4em; }
+    .notes p { margin-bottom: 8px; }
+    .lead-sub { line-height: 1.55; }
+    .highlight { color: var(--spruce); font-size: 13.5px; }
+    .sheet > h2:first-of-type { border: none; padding-top: 0; }
+    .figures { border-bottom: none; padding-bottom: 0; }
+    .num { vertical-align: middle; }
+    tbody tr:nth-last-child(-n+2) { background: #f2f6f3; }
+    @media (max-width: 450px) {
+      .nav-left,.nav-right { gap: 10px; }
+      .nav-strip { font-size: 12px; }
+      .nav-strip button { display: none; }
+      th.num, td.num { font-size: 10.5px; }
+      .method-name { overflow-wrap: anywhere; }
+    }
+    @page { size: A4; margin: 13mm 15mm; }
+    @media print {
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      html,body { overflow: visible; }
+      body { font-size: 9.8pt; line-height: 1.45; }
+      .brand { font-size: 11pt; margin-bottom: 3px; }
+      .highlight { font-size: 9.4pt; }
+      .figures { grid-template-columns: 1fr 1fr; }
+      .table-wrap { overflow: visible; }
+      h2 { margin-top: 11px; padding-top: 7px; }
+      .method, .notes p { font-size: 9.2pt; }
+      .notes p { margin-bottom: 5px; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <a class="btn btn-dark" href="index.html?lang=en">← Open Interactive Showcase (EN)</a>
-      <a class="btn" href="brief-zh.html">切换中文简报</a>
+  <nav class="nav-strip" aria-label="Retain">
+    <div class="nav-left">
+      <a href="index.html?lang=en">← Interactive demo</a>
+      <a href="brief-zh.html" lang="zh">中文</a>
+      <a href="retain-technical-report.pdf">Research report</a>
     </div>
-    <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
-  </div>
-
+    <div class="nav-right">
+      <a href="brief-en.pdf">PDF</a>
+      <button type="button" onclick="window.print()">Print</button>
+    </div>
+  </nav>
   <article class="sheet">
-    <header class="header">
-      <div>
-        <div class="kicker">Retain (Phase 1 &amp; 2) · Software Engineering Executive Brief</div>
-        <h1>Specification Alignment, Feedback Non-Replication &amp; Low-Budget Detection Across 100 Tasks</h1>
-        <p class="sub">6 local Q4_K_M models (greedy, seed 2027) · 40 Phase 1 + 60 underspecified Phase 2 tasks · 75 unit tests pass · 35 files byte-for-byte replicated.</p>
-      </div>
-      <div class="meta-tag">
-        Snapshot: 2026-12-21<br>
-        Constructed Tasks · Non-Preregistered<br>
-        Human Review: Not Entered
-      </div>
+    <header class="doc-head">
+      <div class="brand">Retain</div>
+      <h1>The old tests pass. Did the edit work?</h1>
+      <p class="lead-sub">Retain tracks what language models change in Python code and what they leave untouched.</p>
     </header>
-
-    <div class="ledger">
-      <strong>Deduplicated Ledger (strata not pooled):</strong> <span class="mono">4,896</span> cumulative first answers = <span class="mono">1,428</span> Phase 1 + <span class="mono">3,468</span> Phase 2 fresh (A: 882, AX: 126, B: 1,440 chain + 360 forks, C: 660; <span class="mono">378</span> Phase 1 repairs reused, not double-counted). External SR-Eval pilot stays separate.
-    </div>
-
-    <section class="verdict">
-      <div class="verdict-lbl">Core Empirical Findings (Phase 2 New Evidence &amp; Non-Replication Alongside Phase 1)</div>
-      <strong>1. Specification Alignment (Phase 2B — distinct 360 / 288 / 234 denominators):</strong> One clarifying sentence raised intended full-suite pass <strong>103 → 207 / 360</strong> (+28.89 pp [+21.94, +35.83]). Across the <strong>288 pairs</strong> from 48 non-dictionary tasks, intended-only rose <strong>80 → 159</strong> (+27.43 pp), while <strong>either complete convention</strong> moved only <strong>167 → 171</strong> (+1.39 pp [-4.51, +7.64], uncertain; no per-input mixing; matching only the alternate after clarification still fails). Excluding 9 seed-passing tasks (<strong>234 pairs</strong>): intended <strong>68 → 122</strong> vs. either <strong>128 → 128</strong> (0.00 pp [-6.41, +6.84]).<br>
-      <strong>2. Feedback Decomposition Failed to Replicate Broadly (A: 126 vs. Transfer C: 55):</strong> Adding observed outcome O (<strong>I+E → I+E+O</strong>) lifted Cohort A strict restoration <strong>14 → 33 / 126</strong> (+15.08 pp [+3.74, +27.21]; entire-suite <code>clean</code>: 9 → 14; 14 of net 19 from 16 dict AttributeErrors; 12 → 17 / 100 omitting those 4 tasks). On Transfer C (55 new tasks, max 1/task from 199 eligible), the same contrast was <strong>11 → 12</strong> (+1.82 pp [-7.27, +10.91]; <strong>7/43 vs. 7/43</strong> without dict tasks)—no broad improvement confirmed, nor equivalence claimed.<br>
-      <strong>3. Low-Budget Detection (k = 3, P1 + P2 Chain):</strong> Coverage diversity showed no reliable lead over uniform random in Phase 1 (<strong>137 vs. 134.72 / 167</strong>, +1.37 pp [-3.90, +7.09]) or Phase 2's 1,440-edit chain (<strong>222 vs. 232.98 / 267</strong> across 1,359 eligible, -4.11 pp [-10.83, +1.56]).
-    </section>
-
-    <section class="kpis">
-      <div class="kpi">
-        <div class="kpi-l">Two-Convention (288)</div>
-        <div class="kpi-v" style="color:#2563eb;">80→159 vs 167→171</div>
-        <div class="kpi-s">360 all: 103→207 · 234 excl. 9 seed: 68→122 vs 128→128</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">Feedback A vs. C</div>
-        <div class="kpi-v" style="color:#0f766e;">14→33 vs 11→12</div>
-        <div class="kpi-s">I+E → I+E+O strict · C no-dict: 7/43 vs 7/43 · A clean: 9→14</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">Natural-Chain Reg.</div>
-        <div class="kpi-v" style="color:#b91c1c;">167 &amp; 267</div>
-        <div class="kpi-s">P1: 167/901 (11 silent) · P2: 267/1,359 (29 silent)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l">Package Replay</div>
-        <div class="kpi-v" style="color:#047857;">75 / 35</div>
-        <div class="kpi-s">75 tests pass · 23 P1 + 12 P2 files byte-for-byte exact</div>
-      </div>
-    </section>
-
-    <section class="charts-2">
-      <div class="chart-box">
-        <h2>A. Phase 2B Two-Convention Alignment (288 Non-Dict Pairs)</h2>
-        <div id="briefAlignEn"></div>
-      </div>
-      <div class="chart-box">
-        <h2>B. Feedback I+E → I+E+O: Cohort A (126) vs. Transfer C (55)</h2>
-        <div id="briefFbEn"></div>
-      </div>
-    </section>
-
-    <section class="table-wrap">
-      <h2>Core Quantitative Summary (Phase 2 Primary Comparisons &amp; Phase 1 Benchmarks)</h2>
+    <div class="specimen"><p>A number formatter printed <code>-,123</code> for <code>-123</code>. Of four patches, the one we chose kept all 18 correct results. It also kept the stray comma and failed all 12 checks that required a change.</p></div>
+    <h2>Why did 50 fewer regressions yield just six more full passes?</h2>
+    <p>We sampled 261 Python function revisions from 30 repositories. Each of two models wrote four patches per revision, giving 522 sets. We picked one patch per set using a new example and up to ten old checks, then tested it on fresh inputs.</p>
+    <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Study / Stratum / Denominator</th>
-            <th class="num">n (Tasks)</th>
-            <th>Arm / Criterion Results</th>
-            <th class="num">Δ (pp)</th>
-            <th class="num">95% Task CI (pp)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="background:#f8f6f0;font-weight:700;">
-            <td>Phase 2B · All 60 New Tasks (Intended Clean)</td>
-            <td class="num">360 (60)</td>
-            <td class="arm-col">Orig 103 → Clar 207 (Old lost 94→83; Silent 16→27)</td>
-            <td class="num">+28.89</td>
-            <td class="num" style="color:#0f766e;">[+21.94, +35.83]</td>
-          </tr>
-          <tr>
-            <td><strong>Phase 2B · 48 Non-Dict (Intended vs. Either)</strong></td>
-            <td class="num"><strong>288 (48)</strong></td>
-            <td class="arm-col"><strong>Intended 80→159 (+27.4) · Either 167→171 (61/87 flipped)</strong></td>
-            <td class="num"><strong>Either +1.39</strong></td>
-            <td class="num" style="color:#92400e;"><strong>[-4.51, +7.64]</strong></td>
-          </tr>
-          <tr>
-            <td>Phase 2B · Excl. 9 Seed-Passing (Intended vs. Either)</td>
-            <td class="num">234 (39)</td>
-            <td class="arm-col">Intended 68→122 (+23.1) · Either 128→128 (21 wins each)</td>
-            <td class="num">Either 0.00</td>
-            <td class="num" style="color:#92400e;">[-6.41, +6.84]</td>
-          </tr>
-          <tr>
-            <td>Phase 2A · Original Feedback (I+E → I+E+O, Strict)</td>
-            <td class="num">126 (35)</td>
-            <td class="arm-col">14→33 (Clean 9→14; Excl. 4 dict tasks: 12→17 / 100)</td>
-            <td class="num">+15.08</td>
-            <td class="num" style="color:#0f766e;">[+3.74, +27.21]</td>
-          </tr>
-          <tr style="background:#fef2f2;">
-            <td><strong>Phase 2C · Transfer Repair (I+E → I+E+O, Strict)</strong></td>
-            <td class="num"><strong>55 (55)</strong></td>
-            <td class="arm-col"><strong>11→12 (Clean 5→6; Conv. sent. 11/9; No-dict: 7/43 vs 7/43)</strong></td>
-            <td class="num"><strong>+1.82</strong></td>
-            <td class="num" style="color:#92400e;"><strong>[-7.27, +10.91]</strong></td>
-          </tr>
-          <tr>
-            <td>Detection k = 3 · P1 (40) &amp; P2 Chain (60)</td>
-            <td class="num">167 / 267</td>
-            <td class="arm-col">P1: Div 137 vs Rnd 134.72 · P2: Div 222 vs Rnd 232.98</td>
-            <td class="num">+1.37 / -4.11</td>
-            <td class="num" style="color:#92400e;">Both span 0</td>
-          </tr>
+        <thead><tr><th>Selection rule</th><th class="num">All passed</th><th class="num">Regression</th></tr></thead>
+        <tbody><tr><td class="method-name">Take the first patch</td><td class="num">140</td><td class="num">223</td></tr>
+        <tr><td class="method-name">Use the new example alone</td><td class="num">181</td><td class="num">201</td></tr>
+        <tr><td class="method-name">Prioritize the new example, then count old failures</td><td class="num">188</td><td class="num">148</td></tr>
+        <tr><td class="method-name">RetainGuard weights failures by execution path</td><td class="num">187</td><td class="num">151</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section class="two-col">
-      <div class="box">
-        <div class="box-tag" style="color:#2563eb;">Phase 2 Example · t2-insert-mark (Post-Hoc Selection)</div>
-        Input <span class="mono">("ab", "*", {"pos": 1})</span>: 0-based yields <span class="mono">"a*b"</span>; 1-based yields <span class="mono">"*ab"</span>. Unclarified: <strong>6/6</strong> models passed 0-based tests (incl. prior checks). Clarified (1-based): <strong>4/6</strong> switched to intended, <strong>2/6</strong> stayed 0-based (fails clarified request).
-      </div>
-      <div class="box alert-box">
-        <div class="box-tag" style="color:#b91c1c;">Retained Phase 1 Case &amp; Controls · word-wrap T1 &amp; Probes</div>
-        <strong>Qwen3-8B · word-wrap T1:</strong> 6/6 new pass, 2/13 prior lost (<span class="mono">[] → [""]</span>). Retained P1 checks: 54-answer dict diagnosis (27 exposed: generic 1→15 vs. full 18; 99 unexposed: 13/11/15), 36 pre-edit clarify (14→3), 1,920 base probes (173/173 clean pass; +5 separate; P1 strict 12/14/33).
-      </div>
-    </section>
-
-    <footer class="foot">
-      <div>
-        <strong>Explicit Scope Limits &amp; Comparability:</strong>
-        <ul>
-          <li>Constructed synthetic tasks; do not pool Phase 1 &amp; 2 ratios or extrapolate to real-world software development.</li>
-          <li>Cohort A and Transfer C differ in model mix (Mistral-7B 29/55 in C), sampling, and task distribution; C neither confirms broad gain nor proves equivalence.</li>
-          <li>Alternate conventions are AI-authored, nonexhaustive, unreviewed, and do not establish model intent.</li>
-        </ul>
-      </div>
-      <div>
-        <strong>Reproducibility &amp; Review Boundary:</strong>
-        <ul>
-          <li><code>dist/retain-phase2-replay.zip</code> replays all 35 files byte-for-byte with 75 tests passing (incl. <code>random.seed(2027)</code> guest init for 3 Mistral-7B <code>t2-spelling</code> replies; endpoints unchanged).</li>
-          <li>Note: Cohort A I+E→I+E+O (14→33) coincides numerically with P1 generic→full, but pair and CI differ.</li>
-          <li>Human adjudication (<code>research/review/</code>) is reserved for the user and not entered.</li>
-        </ul>
-      </div>
+    </div>
+    <p>Using the new example alone led to 201 regressions. RetainGuard reduced that count to 151. Of the 50 patches that avoided a regression, <strong>eight passed every test</strong>, 40 reproduced every old output and two missed some changes. Two other sets lost a full pass, for a <strong>net gain of six</strong>.</p>
+    <p class="highlight">In each of those 40 sets, all four patches failed the new example.</p>
+    <h2>Does a change to one branch spill into the other?</h2>
+    <p>Suppose blurbs can end in a question mark but headlines still need a period. Across 720 paired edits by six models on 30 tasks, errors on the untouched branch fell <strong>from 123 to 54</strong> with separate returns.</p>
+    <div class="figures">
+      <figure>
+        <div class="fig-title">Change one branch</div>
+        <svg viewBox="0 0 322 68" role="img" aria-label="Shared return 313/720, Separate returns 399/720"><text x="0" y="14" font-size="11.7" fill="#484e58">Shared return</text>
+          <text x="246" y="14" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">313/720</text>
+          <text x="322" y="14" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">43.5%</text>
+          <rect x="0" y="21" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="21" width="139.98" height="7" fill="#7c828c"/><text x="0" y="51" font-size="11.7" fill="#484e58">Separate returns</text>
+          <text x="246" y="51" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">399/720</text>
+          <text x="322" y="51" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">55.4%</text>
+          <rect x="0" y="58" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="58" width="178.44" height="7" fill="#175c55"/></svg>
+        <figcaption>The full pass rate rose by 11.94 percentage points.</figcaption>
+      </figure>
+      <figure>
+        <div class="fig-title">Change both branches</div>
+        <svg viewBox="0 0 322 68" role="img" aria-label="Shared return 196/360, Separate returns 198/360"><text x="0" y="14" font-size="11.7" fill="#484e58">Shared return</text>
+          <text x="246" y="14" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">196/360</text>
+          <text x="322" y="14" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">54.4%</text>
+          <rect x="0" y="21" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="21" width="175.31" height="7" fill="#7c828c"/><text x="0" y="51" font-size="11.7" fill="#484e58">Separate returns</text>
+          <text x="246" y="51" font-size="11.3" fill="#484e58" text-anchor="end" font-family="var(--mono)">198/360</text>
+          <text x="322" y="51" font-size="12" fill="#1a1b1f" text-anchor="end" font-weight="600" font-family="var(--mono)">55.0%</text>
+          <rect x="0" y="58" width="322" height="7" fill="#f1eee9"/>
+          <rect x="0" y="58" width="177.10" height="7" fill="#175c55"/></svg>
+        <figcaption>The full pass rate rose by 0.56 percentage points.</figcaption>
+      </figure>
+    </div>
+    <h2>What changed with clearer requests and feedback?</h2>
+    <div class="notes">
+      <p><strong>Clearer requests</strong> Across 288 pairs on 48 tasks, specifying a convention such as the starting index raised passes from 80 to 159. When either consistent convention counted, passes rose from 167 to 171.</p>
+      <p><strong>Error messages</strong> Showing the actual result led to 19 more repairs in the first 126 cases. Dictionary access errors accounted for 14 of them. On 55 new cases, the same prompt yielded one more repair.</p>
+      <p><strong>Updating tests</strong> After a rule changed, the old tests flagged 96 of 144 edits. Only 28 broke behavior that still had to work.</p>
+    </div>
+    <footer class="method">
+      <span>Six models edited constructed tasks. Qwen3-4B and Phi-4-mini also edited historical functions.</span><a href="https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing">Code and data</a>
     </footer>
   </article>
-
-  <script src="data.js"></script>
-  <script>
-    (function () {
-      const D = window.RETAIN_DATA;
-      if (!D) return;
-      // A. 288-Pair Stacked Alignment Chart
-      const oc = D.phase2.alternatives.all.counts.original;
-      const cc = D.phase2.alternatives.all.counts.clarified;
-      const W = 450, H = 166, pad = { top: 26, right: 14, bottom: 18, left: 66 };
-      const cw = W - pad.left - pad.right;
-      const cats = [
-        ['intended', '#0f766e', 'Intended'],
-        ['alternative', '#d97706', 'Alt only'],
-        ['neither', '#94a3b8', 'Neither'],
-        ['prior_loss', '#dc2626', 'Old lost']
-      ];
-      let svg = `<svg viewBox="0 0 ${W} ${H}">`;
-      cats.forEach(([k, col, lbl], i) => {
-        const lx = pad.left + i * 92;
-        svg += `<rect x="${lx}" y="4" width="9" height="9" rx="2" fill="${col}"/>`;
-        svg += `<text x="${lx + 12}" y="12" font-size="9" font-weight="600" fill="#464d59">${lbl}</text>`;
-      });
-      [['Original', oc, pad.top + 6], ['Clarified', cc, pad.top + 64]].forEach(([lbl, obj, y]) => {
-        svg += `<text x="${pad.left - 7}" y="${y + 19}" text-anchor="end" font-size="10.2" font-weight="700" fill="#181a1f">${lbl}</text>`;
-        let x = pad.left;
-        cats.forEach(([k, col]) => {
-          const bw = cw * (obj[k] / 288);
-          svg += `<rect x="${x.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="28" fill="${col}" opacity="0.9"/>`;
-          if (bw >= 20) svg += `<text x="${(x + bw / 2).toFixed(1)}" y="${y + 18}" text-anchor="middle" font-size="9.8" font-weight="700" font-family="Consolas,monospace" fill="#fff">${obj[k]}</text>`;
-          x += bw;
-        });
-        const ew = cw * (obj.either / 288);
-        svg += `<line x1="${pad.left}" y1="${y + 33}" x2="${(pad.left + ew).toFixed(1)}" y2="${y + 33}" stroke="#181a1f" stroke-width="1.2"/>`;
-        svg += `<text x="${(pad.left + ew / 2).toFixed(1)}" y="${y + 44}" text-anchor="middle" font-size="9" font-weight="700" font-family="Consolas,monospace" fill="#181a1f">Either: ${obj.either}/288 (${(100 * obj.either / 288).toFixed(1)}%)</text>`;
-      });
-      svg += `</svg>`;
-      document.getElementById('briefAlignEn').innerHTML = svg;
-
-      // B. Cohort A vs Transfer C Contrast Forest Plot
-      const fa = D.phase2.feedback, fc = D.phase2.transfer;
-      const sNo4 = D.phase2.secondarySensitivity.find(x => x.label === 'A excluding every edit from those tasks');
-      const sCNoM = D.phase2.secondarySensitivity.find(x => x.label === 'C no mapping');
-      const rows = [
-        { lbl: 'A All Strict (126)',     d: fa.paired.concrete_minus_input_expected.delta_pp, ci: fa.paired.concrete_minus_input_expected.ci95_pp, c: '#0f766e' },
-        { lbl: 'A Excl. 4 Dict (100)',   d: sNo4.delta_pp, ci: sNo4.ci95_pp, c: '#0f766e' },
-        { lbl: 'A Entire Suite (126)',   d: 3.968, ci: [-0.781, 9.649], c: '#2563eb' },
-        { lbl: 'C All Strict (55)',      d: fc.paired.concrete_minus_input_expected.delta_pp, ci: fc.paired.concrete_minus_input_expected.ci95_pp, c: '#c2410c' },
-        { lbl: 'C Excl. 12 Dict (43)',   d: sCNoM.delta_pp, ci: sCNoM.ci95_pp, c: '#c2410c' }
-      ];
-      const W2 = 450, rH = 24, p2 = { top: 8, right: 108, bottom: 26, left: 132 };
-      const H2 = p2.top + p2.bottom + rows.length * rH;
-      const cw2 = W2 - p2.left - p2.right;
-      const xs = v => p2.left + cw2 * (v + 12) / 44;
-      let s2 = `<svg viewBox="0 0 ${W2} ${H2}">`;
-      [-10, 0, 10, 20, 30].forEach(tk => {
-        const x = xs(tk);
-        s2 += `<line x1="${x.toFixed(1)}" y1="${p2.top}" x2="${x.toFixed(1)}" y2="${H2 - p2.bottom}" stroke="${tk === 0 ? '#181a1f' : '#ece7dd'}" stroke-width="${tk === 0 ? 1.4 : 1}" ${tk === 0 ? 'stroke-dasharray="3 3"' : ''}/>`;
-        s2 += `<text x="${x.toFixed(1)}" y="${H2 - 10}" text-anchor="middle" font-size="9" fill="#6c7380" font-family="Consolas,monospace">${tk > 0 ? '+' + tk : tk}</text>`;
-      });
-      rows.forEach((r, i) => {
-        const cy = p2.top + i * rH + rH / 2;
-        const span = r.ci[0] <= 0 && r.ci[1] >= 0;
-        s2 += `<text x="${p2.left - 7}" y="${cy + 3.5}" text-anchor="end" font-size="9.4" font-family="Consolas,monospace" fill="#181a1f">${r.lbl}</text>`;
-        s2 += `<line x1="${xs(r.ci[0]).toFixed(1)}" y1="${cy}" x2="${xs(r.ci[1]).toFixed(1)}" y2="${cy}" stroke="${r.c}" stroke-width="2.1"/>`;
-        s2 += `<circle cx="${xs(r.d).toFixed(1)}" cy="${cy}" r="3.6" fill="${span ? '#fff' : r.c}" stroke="${r.c}" stroke-width="1.8"/>`;
-        s2 += `<text x="${W2 - p2.right + 6}" y="${cy + 3.5}" font-size="9" font-family="Consolas,monospace" fill="${span ? '#92400e' : r.c}">${r.d >= 0 ? '+' : ''}${r.d.toFixed(1)} [${r.ci[0].toFixed(1)},${r.ci[1].toFixed(1)}]</text>`;
-      });
-      s2 += `</svg>`;
-      document.getElementById('briefFbEn').innerHTML = s2;
-    })();
-  </script>
 </body>
 </html>

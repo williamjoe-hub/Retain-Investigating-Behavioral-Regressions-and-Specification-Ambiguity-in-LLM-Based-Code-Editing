@@ -1,41 +1,30 @@
-# Retain (Phase 1 & Phase 2) — Presentation QA & Verification Record
+# Retain demo checks
 
-- **Date:** `2026-12-21`
-- **Scope:** Local static showcase and bilingual professor briefs strictly inside `retain/presentation/` (`0` external CDN/URLs, `0` edits outside `retain/presentation/`, `0` access to `runs/` or `research/review/`).
+The demo reads two local datasets. `data.js` contains the original multi-turn study. `study-data.js` adds the selected follow-up experiments and historical cases.
 
-## 1. Automated Data, Syntax & Wording Checks
+## Rebuild from the repository
 
-- **Numeric parity:** `27/27` Phase 2 assertions (against `research/experiments/EXP-002-retain/checked-aggregates.json` and `results/phase2/*/summary.json`, `ledger.json`) + `31/31` Phase 1 assertions passed (`data.js` built programmatically from authorized summary JSONs).
-- **Syntax & offline integrity:** `node --check` exited `0` on `data.js` and `app.js`; `0` external `http://` / `https://` URLs across all deliverable files.
-- **Terminology & academic tone audit:** Verified `0` occurrences of `泛化警告` (standardized to `笼统提醒`), `无上限` (clarified as having execution caps without cap hits), `null!` / `(null)` on uncertain CI-spanning-zero contrasts, `80.7% floor`, or exclamation marks in prose. Verified strict separation of denominators (`360` / `288` / `234` pairs; `1,440` ordinary edits; `126` Cohort A vs. `55` Transfer C; strict restoration vs. entire-suite pass `clean`; `4,896` cumulative answers = `1,428` P1 + `3,468` P2 fresh with `378` reused not double-counted).
+Run from the repository root with Python 3.11 or later.
 
-## 2. Live Local Browser QA (`http://127.0.0.1:18473/`)
+```sh
+python -B study/export_demo.py --check
+python -B -m unittest discover -s study -q
+```
 
-Full Phase 2 audit followed by targeted re-verification after fixing all 4 findings:
+Removing `--check` rebuilds `docs/study-data.js` after checking the public input hashes and recomputing the study results. The [exporter](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/blob/main/study/export_demo.py) reads the recorded programs as text. The page displays saved test outcomes.
 
-| Check Area | Viewports & Pages Tested | Final Status | Notes / Defects Caught & Fixed |
-| :--- | :--- | :--- | :--- |
-| **Console & Network** | `index.html` (EN & 中文), `brief-en.html`, `brief-zh.html` | **PASS** (`0` console errors, `0` failed requests) | Clean across all pages, tabs, and language toggles. |
-| **Desktop Layout & Tables** | `1440×900` on all 3 HTML pages (EN & 中文) | **PASS** | Single-row `49.2px` sticky header; `scrollWidth <= innerWidth`; fixed right-column `.table-scroll` overflow in Section 1 (`529.3 <= 530.7px`) and Section 2 (`465.8 <= 467.1px`); stacked KPI `.denom` sublabels cleanly on 1 line (`14.4px`). |
-| **Mobile Layout** | `390×844` on `index.html` (EN & 中文), `brief-en.html`, `brief-zh.html` | **PASS** | `0` document-level horizontal overflow (`bodyWidth = 374.67 <= 390`); all SVGs readable with `0` overlap/clipping; wide tables scroll inside `.table-scroll`/`.table-wrap` without breaking page layout. |
-| **Language Toggle & i18n** | `index.html` `EN ↔ 中文` + `?lang=en`/`?lang=zh` | **PASS** | Caught & fixed residual English tokens (`dot` → `点号`, `0 lost`/`clean`/`new✓` → `无退化`/`全过`/`新测过`) in Section 5 Tab 5 (`一期 40 任务矩阵`). |
-| **Interactive Controls** | Phase 2B Denominators (`288` / `360` / `234`), Phase 2A/2C Cohorts (`A` 11 arms / `C` 12 arms) & Endpoints (`Strict` / `Entire Suite` / `Target`), Detection Strata (`P1 All/Dev/Hold` + `P2 Chain 60`) & Budgets (`k = 1, 3, 5, 10`), `word-wrap` T1 switcher, Explorer 5 tabs (`P2 Sensitivity 10`, `P1 Sensitivity & Severity`, `6 Models P1/P2`, `4 Turns P1/P2`, `40-Task Matrix`) | **PASS** | All interactive updates verified live with exact numbers. |
-| **SVG Labels & Geometry** | All inline SVGs across `index.html`, `brief-en.html`, `brief-zh.html` | **PASS** (`0` overlaps, `0` clipping) | Caught & fixed `6 Local Models → P2 Chain (60)` SVG overlap (`Mistral-7B` `41.6% (89/214)` now ends at `x=659.5`, well clear of right bars; `Qwen3.5-9B` `27.5% (66/240)` ends at `x=1166.5` inside `svgRight=1271.7`). |
-| **Briefs, Links & Print Width** | `index.html` ↔ `brief-en.html` ↔ `brief-zh.html` at `1440×900`, `816×1056`, `390×844` + `@media print` CSS check | **PASS** | Relative links all `HTTP 200`; both brief SVGs have `0` clipping/overlap; summary tables fit inside `.sheet` at `816px` print width (`731.33 <= 764.67px`, `0` right-edge clip); `@media print` hides `.toolbar`, zeroes margins/shadows, compacts typography, and sets `break-inside: avoid`. |
+## Expected results
 
-## 3. Unverified Items & Environment Limitations
+| View | Check |
+| --- | --- |
+| Number formatting | On `-123`, checking scope retains `-,123`. The minimal edit returns `-123`. The example has 12 inputs to fix and 18 to preserve. |
+| Historical selection | Of 522 sets, 291 have a patch passing the new example and 231 have none. The two model filters each cover 261 sets. |
+| RetainGuard | The 50 avoided regressions split into 8 full passes, 40 matches to every old output and 2 other incomplete edits. Eight gains and two losses give six additional full passes. |
+| Count old failures | The 53 avoided regressions split into 9 full passes, 41 old-output matches and 3 other incomplete edits. |
+| Selection rules | On 540 constructed sets, enabling all three gives 381 full passes and 104 losses. Disabling acceptance priority alone gives 297 and 124. |
+| Code structure | The two recorded edits pass 64 and 80 tests. Across the local comparisons, errors on the untouched branch fall from 123 to 54 in 720 pairs. |
+| Changed requirements | The same 144 edits produce 96 flags under every old expectation and 28 under the still-valid ones. |
+| Clarification | 288 pairs give 80 to 159 passes under the intended rule and 167 to 171 under either convention. |
+| Repair feedback | Adding the actual result changes strict restorations from 14 to 33 out of 126 and from 11 to 12 out of 55. |
 
-1. **Live Print-Media Emulation / Physical PDF Spooler:** `page.emulateMedia({ media: 'print' })` is unsupported in this local automated browser tool; print layout was verified via `@media print` stylesheet audit combined with live visual inspection at `816×1056` print width. A quick manual `Ctrl+P` preview in a desktop browser is recommended before distributing a printed/PDF copy.
-2. **Mobile Summary Table Width on Briefs (`390×844`):** On `390px` narrow screens, the multi-column summary table in `brief-en.html` / `brief-zh.html` scrolls horizontally inside `.table-wrap` (`578px` EN / `451px` ZH inside `327px` wrapper) rather than overflowing the document; this is expected for multi-column quantitative tables on narrow phones.
-3. **Human Review (`research/review/`):** Reserved exclusively for the user; intentionally not read, modified, or entered.
-
-## 4. Deliverable Paths (`retain/presentation/`)
-
-- `retain/presentation/index.html` (bilingual interactive Phase 1 & 2 showcase)
-- `retain/presentation/styles.css`
-- `retain/presentation/app.js`
-- `retain/presentation/data.js`
-- `retain/presentation/brief-en.html` & `retain/presentation/brief-en.md`
-- `retain/presentation/brief-zh.html` & `retain/presentation/brief-zh.md`
-- `retain/presentation/README.md`
-- `retain/presentation/QA.md`
+The [research report](retain-technical-report.pdf) and [recorded outcomes](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing/tree/main/docs/evidence) give the underlying comparisons.

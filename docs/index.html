@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retain (Phase 1 &amp; 2) — Regression Detection, Feedback Decomposition &amp; Specification Alignment</title>
+  <title>Retain · The old tests pass. Did the edit work?</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="findings.css?v=7">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#overview">
-        <span class="brand-mark">RETAIN</span>
-        <span class="brand-sub" data-i18n="brandSub">Phase 1 &amp; 2 · Dec 2026</span>
-      </a>
+      <a class="brand" href="#top">Retain</a>
       <nav class="nav-links" aria-label="Section navigation">
-        <a href="#overview" data-i18n="navOverview">Overview</a>
-        <a href="#alignment" data-i18n="navAlignment">Phase 2: Alignment</a>
-        <a href="#feedback" data-i18n="navFeedback">Phase 2: Feedback</a>
-        <a href="#detection" data-i18n="navDetection">Detection (P1+P2)</a>
-        <a href="#cases" data-i18n="navCases">Cases &amp; P1</a>
-        <a href="#explorer" data-i18n="navExplorer">Explorer</a>
-        <a href="#protocol" data-i18n="navProtocol">Protocol</a>
+        <a href="#top" data-i18n="navExample">Examples</a>
+        <a href="#historyStudy" data-copy="history">Patch selection</a>
+        <a href="#layoutStudy" data-copy="layout">Code structure</a>
+        <a href="#changingRules" data-copy="changes">Old tests</a>
+        <a href="#alignment" data-i18n="navAlignment">Conventions</a>
+        <a href="#feedback" data-i18n="navFeedback">Repairs</a>
+        <a href="#detection" data-i18n="navDetection">Testing</a>
+        <a href="#explorer" data-i18n="navExplorer">Data</a>
+
       </nav>
       <div class="top-actions">
-        <a id="briefLink" class="brief-link" href="brief-en.html" data-i18n="briefBtn">Professor Brief ↗</a>
+        <a href="retain-technical-report.pdf" class="text-link" data-copy="report">Report</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a id="briefLink" class="text-link" href="brief-en.html" data-i18n="briefLinkText">Brief</a>
+        <span class="sep" aria-hidden="true">/</span>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="zh">中文</button>
@@ -33,344 +36,295 @@
   </header>
 
   <main class="container">
-    <!-- OVERVIEW: LEDGER, SYNTHESIS & KPIS -->
-    <section id="overview" class="hero">
-      <div class="epistemic-strip" id="epistemicStrip"></div>
-      <h1 data-i18n="heroTitle">Regression Detection, Feedback Decomposition &amp; Specification Alignment Across 100 Constructed Tasks</h1>
-      <p class="hero-lead" data-i18n="heroLead"></p>
+    <!-- FIRST SCREEN: QUESTION + INTERACTIVE EXAMPLE WORKBENCH + 30-SECOND SUMMARY -->
+    <section id="top" class="hero">
+      <h1 data-i18n="heroTitle">The old tests pass. Did the edit work?</h1>
+      <p class="hero-lead" data-i18n="heroLead">A formatter printed -,123 for -123. One model wrote four patches. Pick one and try a few inputs to see what it fixed and what it broke.</p>
 
-      <div class="ledger-bar">
-        <div class="ledger-head">
-          <span class="ledger-title" data-i18n="ledgerTitle">Cumulative Deduplicated Ledger: 4,896 Local First Answers (100 Tasks)</span>
-          <span class="ledger-note" data-i18n="ledgerWarn">Phase 1 (40 tasks) and Phase 2 (60 underspecified tasks) are separate strata; ratios are not pooled</span>
+      <div class="workbench" aria-label="Interactive concrete examples">
+        <div class="workbench-head">
+          <div class="underline-tabs" id="specimenTabs" role="tablist">
+            <button type="button" class="utab active" data-specimen="formatter" role="tab" aria-selected="true" data-copy="formatTab">Formatting negative numbers</button>
+            <button type="button" class="utab" data-specimen="insert" role="tab" aria-selected="false" data-i18n="specTabInsert">Where to insert a character</button>
+            <button type="button" class="utab" data-specimen="wordwrap" role="tab" aria-selected="false" data-i18n="specTabWrap">Wrapping empty text</button>
+          </div>
         </div>
-        <div class="ledger-blocks" id="ledgerBlocks"></div>
+
+        <div id="pane-formatter" class="specimen-pane active" role="tabpanel"></div>
+        <!-- Original indexing and wrapping examples -->
+        <div id="pane-insert" class="specimen-pane" role="tabpanel">
+          <div class="spec-grid">
+            <div class="spec-left">
+              <div class="spec-bar">
+                <span class="field-label" data-i18n="insertPromptLbl">Prompt given to 6 local models</span>
+                <div class="seg" id="insertModeCtrl">
+                  <button type="button" class="seg-btn active" data-val="original" data-i18n="insertOrigBtn">Original prompt</button>
+                  <button type="button" class="seg-btn" data-val="clarified" data-i18n="insertClarBtn">Specify the starting index</button>
+                </div>
+              </div>
+              <div class="prompt-block" id="insertPromptBox"></div>
+              <div class="call-row">
+                <span class="field-label" data-i18n="insertCallLbl">Test call</span>
+                <code>insert_mark("ab", "*", {"pos": 1})</code>
+                <span class="call-opts" data-i18n="insertCallOpts">0-based → "a*b" &nbsp;·&nbsp; 1-based → "*ab"</span>
+              </div>
+            </div>
+            <div class="spec-right" id="insertOutcomeBox"></div>
+          </div>
+          <p class="spec-takeaway" id="insertTakeaway"></p>
+        </div>
+
+        <!-- Example 2: word-wrap Turn 1 -->
+        <div id="pane-wordwrap" class="specimen-pane" role="tabpanel">
+          <div class="wrap-summary">
+            <p class="wrap-prose" data-i18n="wrapIntro">Qwen3-8B added support for multiple lines and passed all six new tests. Empty text now returned [""] instead of [], breaking two old tests. Pick three checks and see if they catch the error.</p>
+            <div class="wrap-io">
+              <span class="io-pair"><span class="field-label" data-i18n="wrapNewLbl">New multi-line tests</span> <strong class="mono">6 / 6</strong></span>
+              <span class="io-pair"><span class="field-label" data-i18n="wrapOldLbl">Prior tests broken</span> <strong class="mono txt-rust">2 / 13</strong></span>
+              <span class="io-pair"><span class="field-label" data-i18n="wrapDiffLbl">Empty input</span> <code>[]</code> → <code class="txt-rust">[""]</code></span>
+            </div>
+          </div>
+          <div class="spec-bar" style="margin-top: 14px;">
+            <span class="field-label" id="stripHeading"></span>
+            <div class="seg" id="caseStratCtrl">
+              <button type="button" class="seg-btn active" data-val="diverse" data-i18n="mDiverse">Coverage diversity</button>
+              <button type="button" class="seg-btn" data-val="impact" data-i18n="mImpact">Changed-line impact</button>
+              <button type="button" class="seg-btn" data-val="recent" data-i18n="mRecent">Newest first</button>
+              <button type="button" class="seg-btn" data-val="random" data-i18n="mRandom">Uniform random</button>
+            </div>
+          </div>
+          <div class="test-strip" id="wordWrapStrip"></div>
+          <div class="strip-foot">
+            <span class="strip-status" id="stripStatus"></span>
+            <span class="strip-exp" id="stripExplanation"></span>
+          </div>
+        </div>
       </div>
 
-      <div class="verdict-card">
-        <div class="verdict-header">
-          <span class="verdict-title" data-i18n="verdictKicker">Core Empirical Findings (Phase 2 New Results &amp; Non-Replication Alongside Phase 1)</span>
-          <span class="pill pill-warn" data-i18n="verdictBadge">Synthetic constructed tasks · Human adjudication not entered</span>
-        </div>
-        <div class="verdict-grid-3">
-          <div class="verdict-col">
-            <h3 data-i18n="v1Title">1. Specification Alignment (Phase 2B: 360 / 288 / 234 Pairs)</h3>
-            <p data-i18n="v1Body"></p>
-          </div>
-          <div class="verdict-col diag-col">
-            <h3 data-i18n="v2Title">2. Feedback Decomposition (A: 126) Did Not Broadly Replicate (C: 55)</h3>
-            <p data-i18n="v2Body"></p>
-          </div>
-          <div class="verdict-col null-col">
-            <h3 data-i18n="v3Title">3. Detection @ k = 3 (P1 + P2 Chain): No Diversity Lead Over Random</h3>
-            <p data-i18n="v3Body"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="kpi-grid" id="kpiGrid"></div>
+      <!-- 30-second three-point narrative overview -->
+      <ol class="summary-list" aria-label="Main findings">
+        <li>
+          <a href="#historyStudy" class="sum-head" data-i18n="sum1Title">1. How many fixes worked?</a>
+          <p data-i18n="sum1Body">Using old tests to choose a patch avoided 50 regressions. Eight of those patches passed every check. In 40, every output still matched the old program.</p>
+        </li>
+        <li>
+          <a href="#layoutStudy" class="sum-head" data-i18n="sum2Title">2. How far did the edit spread?</a>
+          <p data-i18n="sum2Body">When only one branch needed a change, the other broke in 123 of 720 edits with a shared return. With separate returns it broke in 54.</p>
+        </li>
+        <li>
+          <a href="#changingRules" class="sum-head" data-i18n="sum3Title">3. Which old tests still apply?</a>
+          <p data-i18n="sum3Body">After a rule change, the old tests flagged 96 of 144 edits. When we checked only what still had to work, the count fell to 28.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- SECTION 1: PHASE 2B — SPECIFICATION ALIGNMENT (360 vs 288 vs 234 PAIRS) -->
+    <section id="historyStudy" class="section"></section>
+    <section id="layoutStudy" class="section"></section>
+    <section id="changingRules" class="section"></section>
+
     <section id="alignment" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="secAlignKicker">Section 01 · Phase 2B — 60 Underspecified Tasks (360 / 288 / 234 Paired First Edits)</div>
-          <h2 data-i18n="secAlignTitle">One Clarifying Sentence Lifts Intended Pass 103 → 207 (360 Pairs), Yet Either-Convention Pass Moves 167 → 171 (288 Pairs)</h2>
-          <p class="section-desc" data-i18n="secAlignDesc"></p>
-        </div>
+      <div class="sec-header">
+        <h2 data-i18n="secAlignTitle">4. What changes when the request is clearer?</h2>
+        <p class="sec-prose" data-i18n="secAlignDesc">The first request on 60 tasks left out one convention, such as how to count positions or break ties. Compare the same answers under different scoring rules.</p>
       </div>
 
-      <div class="denom-bar">
+      <div class="control-row">
         <div class="control-group">
-          <span class="control-label" data-i18n="lblDenom">Denominator</span>
+          <span class="control-label" data-i18n="lblDenom">Scope</span>
           <div class="seg" id="alignDenomCtrl">
-            <button type="button" class="seg-btn active" data-val="288" data-i18n="den288">288 Pairs (48 Non-Dict · Two-Convention)</button>
-            <button type="button" class="seg-btn" data-val="360" data-i18n="den360">360 Pairs (All 60 Tasks · 5 Families)</button>
-            <button type="button" class="seg-btn" data-val="234" data-i18n="den234">234 Pairs (39 Tasks · Excl. 9 Seed-Passing)</button>
+            <button type="button" class="seg-btn active" data-val="288" data-i18n="den288">48 tasks · two conventions</button>
+            <button type="button" class="seg-btn" data-val="360" data-i18n="den360">All 60 tasks</button>
+            <button type="button" class="seg-btn" data-val="234" data-i18n="den234">39 tasks · neither rule passed initially</button>
           </div>
         </div>
-        <span class="pill pill-muted" id="alignDenomBadge"></span>
+        <span class="control-note" id="alignDenomNote"></span>
       </div>
 
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" id="alignChartTitle"></h3>
-              <p class="panel-note" id="alignChartSub"></p>
-            </div>
-          </div>
-          <div class="diag-mini-grid" id="alignMiniGrid"></div>
+      <div class="stat-strip" id="alignStatStrip"></div>
+
+      <div class="split-2">
+        <div class="col">
+          <h3 class="fig-head" id="alignChartTitle"></h3>
+          <p class="fig-sub" id="alignChartSub"></p>
           <div class="chart-wrap" id="alignMainChart"></div>
         </div>
-
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" id="alignRightTitle"></h3>
-              <p class="panel-note" id="alignRightSub"></p>
-            </div>
-          </div>
-          <div class="table-scroll table-compact">
-            <table>
+        <div class="col">
+          <h3 class="fig-head" id="alignRightTitle"></h3>
+          <p class="fig-sub" id="alignRightSub"></p>
+          <div class="table-scroll">
+            <table class="booktabs compact">
               <thead id="alignTableHead"></thead>
               <tbody id="alignTableBody"></tbody>
             </table>
           </div>
-          <div class="callout-warn" style="margin-top:12px; margin-bottom:0;" id="alignCaveatBox"></div>
+          <p class="note-prose" id="alignmentNote"></p>
         </div>
       </div>
-
-      <div class="example-box">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;">
-          <strong data-i18n="t2ExTitle">Illustrative Post-Hoc Example: t2-insert-mark (Indexing Convention)</strong>
-          <span class="pill pill-muted" data-i18n="t2ExBadge">Selected after scoring · Input: ("ab", "*", {"pos": 1})</span>
-        </div>
-        <p class="panel-note" style="margin-top:4px;" data-i18n="t2ExPrompt"></p>
-        <div class="example-grid" id="t2ExampleGrid"></div>
-      </div>
+      <p id="followupClarify" class="followup"></p>
     </section>
 
-    <!-- SECTION 2: PHASE 2A & 2C — FEEDBACK DECOMPOSITION (11/12 ARMS) & TRANSFER NON-REPLICATION -->
     <section id="feedback" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="secFbKicker">Section 02 · Phase 2A (n = 126, 11 Arms) &amp; Transfer C (n = 55, 12 Arms)</div>
-          <h2 data-i18n="secFbTitle">Adding Observed Outcome (I+E → I+E+O) Lifts Original Repairs 14 → 33, but Does Not Replicate Broadly on New Tasks (11 → 12)</h2>
-          <p class="section-desc" data-i18n="secFbDesc"></p>
-        </div>
+      <div class="sec-header">
+        <h2 data-i18n="secFbTitle">5. Does seeing the actual error help?</h2>
+        <p class="sec-prose" data-i18n="secFbDesc">Both prompts give the failing input and expected result. One also shows the actual output or exception. A strict repair fixes all newly broken tests and keeps the others that still passed.</p>
       </div>
 
-      <div class="callout-warn" data-i18n="strictVsAllBox"></div>
-
-      <div class="control-bar">
+      <div class="control-row">
         <div class="control-group">
-          <span class="control-label" data-i18n="lblCohort">Cohort</span>
+          <span class="control-label" data-i18n="lblCohort">Failure sample</span>
           <div class="seg" id="fbCohortCtrl">
-            <button type="button" class="seg-btn active" data-val="A" data-i18n="cohA">Original Cohort A (126 pairs · 35 tasks · 11 arms)</button>
-            <button type="button" class="seg-btn" data-val="C" data-i18n="cohC">Transfer Cohort C (55 tasks · 12 arms)</button>
+            <button type="button" class="seg-btn active" data-val="A" data-i18n="cohA">First 126 cases</button>
+            <button type="button" class="seg-btn" data-val="C" data-i18n="cohC">55 new cases</button>
           </div>
         </div>
         <div class="control-group">
-          <span class="control-label" data-i18n="lblEndpoint">Endpoint</span>
+          <span class="control-label" data-i18n="lblEndpoint">Criterion</span>
           <div class="seg" id="fbFieldCtrl">
-            <button type="button" class="seg-btn active" data-val="restored" data-i18n="epRestored">Strict Restored</button>
-            <button type="button" class="seg-btn" data-val="clean" data-i18n="epClean">Entire Suite (clean)</button>
-            <button type="button" class="seg-btn" data-val="target" data-i18n="epTarget">Selected Check Passed</button>
+            <button type="button" class="seg-btn active" data-val="restored" data-i18n="epRestored">Strict restoration</button>
+            <button type="button" class="seg-btn" data-val="clean" data-i18n="epClean">Entire test suite</button>
+            <button type="button" class="seg-btn" data-val="target" data-i18n="epTarget">Selected failing check</button>
           </div>
         </div>
       </div>
 
-      <div class="grid-asymm">
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" id="fbArmTitle"></h3>
-              <p class="panel-note" id="fbArmSub"></p>
-            </div>
-          </div>
+      <div class="split-asymm">
+        <div class="col">
+          <h3 class="fig-head" id="fbArmTitle"></h3>
+          <p class="fig-sub" id="fbArmSub"></p>
           <div class="chart-wrap" id="fbArmChart"></div>
-          <div class="factorial-strip" id="fbFactorialStrip"></div>
+          <div class="stat-strip compact-strip" id="fbFactorialStrip"></div>
         </div>
-
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="fbCompareTitle">Primary Contrast (I+E → I+E+O): Cohort A vs. Transfer C</h3>
-              <p class="panel-note" data-i18n="fbCompareSub"></p>
-            </div>
-          </div>
+        <div class="col">
+          <h3 class="fig-head" data-i18n="fbCompareTitle">How much did the error message help?</h3>
+          <p class="fig-sub" data-i18n="fbCompareSub">The chart shows the change in strict repair rates in percentage points.</p>
           <div class="chart-wrap" id="fbCompareChart"></div>
-          <div class="table-scroll table-compact" style="margin-top:12px;">
-            <table>
+          <div class="table-scroll" style="margin-top: 14px;">
+            <table class="booktabs compact">
               <thead id="fbStrataHead"></thead>
               <tbody id="fbStrataBody"></tbody>
             </table>
           </div>
-          <div class="callout-alert" id="fbCompareNote"></div>
+          <p class="note-prose" id="fbCompareNote"></p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: REGRESSION DETECTION AT LOW BUDGETS (PHASE 1 + PHASE 2 4-TURN CHAIN) -->
     <section id="detection" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="secDetKicker">Section 03 · Low-Budget Detection Across Phase 1 (40 Tasks) &amp; Phase 2 Natural Chain (60 Tasks)</div>
-          <h2 data-i18n="secDetTitle">Coverage Diversity Shows No Reliable Lead Over Uniform Random in Either Task Stratum</h2>
-          <p class="section-desc" data-i18n="secDetDesc"></p>
-        </div>
+      <div class="sec-header">
+        <h2 data-i18n="secDetTitle">6. Which three old tests would you run?</h2>
+        <p class="sec-prose" data-i18n="secDetDesc">New checks passed in 11 of 167 regressions in the first set and 29 of 267 in the second. How many would a small sample of old tests catch?</p>
       </div>
 
-      <div class="control-bar">
+      <div class="control-row">
         <div class="control-group">
-          <span class="control-label" data-i18n="lblStratum">Stratum</span>
+          <span class="control-label" data-i18n="lblStratum">Task set</span>
           <div class="seg" id="stratumCtrl">
-            <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">P1 All (40)</button>
-            <button type="button" class="seg-btn" data-val="development" data-i18n="strDev">P1 Dev (16)</button>
-            <button type="button" class="seg-btn" data-val="holdout" data-i18n="strHold">P1 Holdout (24)</button>
-            <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2">P2 Chain (60 · 1,440 edits)</button>
+            <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">First 40 tasks</button>
+            <button type="button" class="seg-btn" data-val="development" data-i18n="strDev">Dev (16)</button>
+            <button type="button" class="seg-btn" data-val="holdout" data-i18n="strHold">Holdout (24)</button>
+            <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2">Second 60-task chain</button>
           </div>
         </div>
         <div class="control-group">
           <span class="control-label" data-i18n="lblSubset">Target</span>
           <div class="seg" id="subsetCtrl">
-            <button type="button" class="seg-btn active" data-val="regressed" data-i18n="subAllReg">All Regressions</button>
-            <button type="button" class="seg-btn" data-val="silent" data-i18n="subSilent">Silent Only</button>
-            <button type="button" class="seg-btn" data-val="runnable" data-i18n="subRunnable">Runnable Only</button>
-            <button type="button" class="seg-btn" data-val="uncapped" data-i18n="subUncapped">No Cap Hits</button>
+            <button type="button" class="seg-btn active" data-val="regressed" data-i18n="subAllReg">All regressions</button>
+            <button type="button" class="seg-btn" data-val="silent" data-i18n="subSilent">New tests passed</button>
+            <button type="button" class="seg-btn" data-val="runnable" data-i18n="subRunnable">Runnable code</button>
+            <button type="button" class="seg-btn" data-val="uncapped" data-i18n="subUncapped">No timeouts</button>
           </div>
         </div>
         <div class="control-group">
-          <span class="control-label" data-i18n="lblBudget">Budget k</span>
+          <span class="control-label" data-i18n="lblBudget">Budget</span>
           <div class="seg" id="budgetCtrl">
             <button type="button" class="seg-btn" data-val="1">k = 1</button>
-            <button type="button" class="seg-btn active" data-val="3">k = 3 ★</button>
+            <button type="button" class="seg-btn active" data-val="3">k = 3</button>
             <button type="button" class="seg-btn" data-val="5">k = 5</button>
             <button type="button" class="seg-btn" data-val="10">k = 10</button>
           </div>
         </div>
       </div>
 
-      <div class="grid-asymm">
-        <div class="panel">
-          <div class="panel-title-row">
+      <div class="split-asymm">
+        <div class="col">
+          <div class="fig-row">
             <div>
-              <h3 class="panel-title" id="curveTitle"></h3>
-              <p class="panel-note" id="curveSubtitle"></p>
+              <h3 class="fig-head" id="curveTitle"></h3>
+              <p class="fig-sub" id="curveSubtitle"></p>
             </div>
             <div class="legend" id="strategyLegend"></div>
           </div>
           <div class="chart-wrap" id="budgetCurveChart"></div>
         </div>
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" id="snapshotTitle"></h3>
-              <p class="panel-note" id="snapshotSubtitle"></p>
-            </div>
-          </div>
+        <div class="col">
+          <h3 class="fig-head" id="snapshotTitle"></h3>
+          <p class="fig-sub" id="snapshotSubtitle"></p>
           <div id="methodBars" class="method-bars"></div>
-          <div id="costSummary" class="cost-box"></div>
+          <p class="note-prose" id="costSummary"></p>
         </div>
       </div>
 
-      <div class="grid-2 mt-16">
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="forestTitle">Paired Differences at k = 3 Across All Strata (95% Task-Cluster CI)</h3>
-              <p class="panel-note" data-i18n="forestSub"></p>
-            </div>
-          </div>
+      <div class="sub-divider"></div>
+
+      <div class="split-2">
+        <div class="col">
+          <h3 class="fig-head" data-i18n="forestTitle">Paired differences at k = 3 across all task sets</h3>
+          <p class="fig-sub" data-i18n="forestSub"></p>
           <div class="chart-wrap" id="forestChart"></div>
         </div>
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="reversalTitle">Phase 1 Dev vs. Holdout Flip &amp; Phase 2 Chain Confirmation (k = 3)</h3>
-              <p class="panel-note" data-i18n="reversalSub"></p>
-            </div>
-          </div>
-          <div id="stratumCards" class="stratum-cards"></div>
-          <div id="disagreeBox"></div>
+        <div class="col">
+          <h3 class="fig-head" data-i18n="reversalTitle">Holdout and second-set rankings at k = 3</h3>
+          <p class="fig-sub" data-i18n="reversalSub"></p>
+          <div id="stratumRanks" class="rank-grid"></div>
+          <div id="disagreeBox" class="disagree-wrap"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: PHASE 1 REAL CASE, SILENT REGRESSIONS & PHASE 1 DIAGNOSTIC / PROBES -->
-    <section id="cases" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="secCasesKicker">Section 04 · Retained Phase 1 Evidence (Case Study, Silent Regressions, Clarification &amp; Base Probes)</div>
-          <h2 data-i18n="secCasesTitle">Verified Case (Qwen3-8B · word-wrap T1), 11 Silent Regressions &amp; Phase 1 Controls</h2>
-          <p class="section-desc" data-i18n="secCasesDesc"></p>
-        </div>
+    <section id="explorer" class="section">
+      <div class="sec-header">
+        <h2 data-i18n="secExpTitle">More data from the four-turn study</h2>
+        <p class="sec-prose" data-i18n="secExpDesc">Explore the first 40 tasks and the 60 follow-up tasks by model, turn and test budget.</p>
       </div>
 
-      <div class="case-hero">
-        <div class="case-header">
+      <div class="underline-tabs explorer-tabs" id="explorerTabs" role="tablist">
+        <button type="button" class="utab active" role="tab" id="tab-btn-controls" aria-controls="tab-controls" aria-selected="true" data-tab="controls" data-i18n="tabControls">Earlier checks</button>
+        <button type="button" class="utab" role="tab" id="tab-btn-p2sens" aria-controls="tab-p2sens" aria-selected="false" data-tab="p2sens" data-i18n="tabP2Sens">New-task subsets</button>
+        <button type="button" class="utab" role="tab" id="tab-btn-sensitivity" aria-controls="tab-sensitivity" aria-selected="false" data-tab="sensitivity" data-i18n="tabSens">First-set subsets</button>
+        <button type="button" class="utab" role="tab" id="tab-btn-models" aria-controls="tab-models" aria-selected="false" data-tab="models" data-i18n="tabModels">6 models</button>
+        <button type="button" class="utab" role="tab" id="tab-btn-turns" aria-controls="tab-turns" aria-selected="false" data-tab="turns" data-i18n="tabTurns">4 turns</button>
+        <button type="button" class="utab" role="tab" id="tab-btn-tasks" aria-controls="tab-tasks" aria-selected="false" data-tab="tasks" data-i18n="tabTasks">40-task matrix</button>
+      </div>
+
+      <!-- Tab 1: Phase 1 controls, probes & 11 silent regressions -->
+      <div id="tab-controls" role="tabpanel" aria-labelledby="tab-btn-controls" class="tab-pane active">
+        <div class="split-2">
+          <div class="col">
+            <h3 class="fig-head" data-i18n="p1ControlsTitle">Dictionary access and clarification before the edit</h3>
+            <p class="fig-sub" data-i18n="p1ControlsSub">On 27 failures involving dictionary access, explaining the notation raised repairs from 1 to 15. On the same six tasks, giving that information up front cut regressions from 14 to 3 in 36 edits.</p>
+            <div class="stat-strip compact-strip" id="p1DiagStrip"></div>
+            <div class="table-scroll">
+              <table class="booktabs compact">
+                <thead id="clarHead"></thead>
+                <tbody id="clarBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col">
+            <h3 class="fig-head" data-i18n="probeTitle">Post-hoc base-domain probes (1,920 extra inputs)</h3>
+            <p class="fig-sub" data-i18n="probeSub"></p>
+            <div class="stat-strip compact-strip" id="probeStrip"></div>
+            <div class="chart-wrap" id="probeRepairChart"></div>
+            <p class="note-prose" id="probeNoteBox"></p>
+          </div>
+        </div>
+
+        <div class="sub-divider"></div>
+
+        <div class="fig-row">
           <div>
-            <span class="pill pill-alert" data-i18n="casePill">Verified Silent Regression · New Tests 6/6 Green</span>
-            <h3 class="case-title" data-i18n="caseTitle">Qwen3-8B · word-wrap · Turn 1 (Adding Multi-Line Support)</h3>
-          </div>
-          <div class="seg" id="caseStratCtrl">
-            <button type="button" class="seg-btn active" data-val="diverse" data-i18n="mDiverse">Coverage Diversity</button>
-            <button type="button" class="seg-btn" data-val="impact" data-i18n="mImpact">Changed-Line Impact</button>
-            <button type="button" class="seg-btn" data-val="recent" data-i18n="mRecent">Newest First</button>
-            <button type="button" class="seg-btn" data-val="random" data-i18n="mRandom">Uniform Random</button>
-          </div>
-        </div>
-
-        <div class="case-3col">
-          <div class="case-box pass-box">
-            <div class="case-box-label" data-i18n="caseBox1Lbl">New Behavior Checks</div>
-            <div class="case-box-big">6 / 6 PASS</div>
-            <div class="panel-note" data-i18n="caseBox1Note"></div>
-          </div>
-          <div class="case-box fail-box">
-            <div class="case-box-label" data-i18n="caseBox2Lbl">Prior Behavior Lost</div>
-            <div class="case-box-big">2 / 13 LOST</div>
-            <div class="panel-note" data-i18n="caseBox2Note"></div>
-            <div class="code-diff-inline">
-              <span class="code-pill code-expect" data-i18n="caseExpect">Expected: []</span>
-              <span>→</span>
-              <span class="code-pill code-actual" data-i18n="caseActual">Observed: [""]</span>
-            </div>
-          </div>
-          <div class="case-box">
-            <div class="case-box-label" data-i18n="caseBox3Lbl">Cross-Model Context (word-wrap T1)</div>
-            <div class="case-box-big" data-i18n="caseBox3Big">4 / 6 Models Regressed</div>
-            <div class="panel-note" data-i18n="caseBox3Note"></div>
-          </div>
-        </div>
-
-        <div class="test-strip-wrap">
-          <div class="test-strip-top">
-            <strong id="stripHeading"></strong>
-            <span id="stripBadge"></span>
-          </div>
-          <div class="test-strip" id="wordWrapStrip"></div>
-          <div class="case-verdict-line" id="stripExplanation"></div>
-        </div>
-      </div>
-
-      <div class="grid-2 mt-16">
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="p1ControlsTitle">Phase 1 Dotted-Notation Diagnosis (54) &amp; Pre-Edit Clarification (36)</h3>
-              <p class="panel-note" data-i18n="p1ControlsSub"></p>
-            </div>
-          </div>
-          <div class="diag-mini-grid" id="p1DiagMiniGrid"></div>
-          <div class="table-scroll">
-            <table>
-              <thead id="clarHead"></thead>
-              <tbody id="clarBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="probeTitle">Phase 1 Post-Hoc Base Probes (1,920 Unused Base-Domain Inputs)</h3>
-              <p class="panel-note" data-i18n="probeSub"></p>
-            </div>
-          </div>
-          <div class="diag-mini-grid" id="probeMiniGrid"></div>
-          <div class="chart-wrap" id="probeRepairChart" style="margin-bottom:8px;"></div>
-          <div class="cost-box" style="margin-top:6px;" id="probeNoteBox"></div>
-        </div>
-      </div>
-
-      <div class="panel mt-16">
-        <div class="panel-title-row">
-          <div>
-            <h3 class="panel-title" data-i18n="silentTableTitle">Phase 1 Complete Audit of All 11 Silent Regressions (11 / 210 new-all-pass edits)</h3>
-            <p class="panel-note" data-i18n="silentTableSub"></p>
+            <h3 class="fig-head" data-i18n="silentTableTitle">All 11 silent regressions in the first 40 tasks</h3>
+            <p class="fig-sub" data-i18n="silentTableSub"></p>
           </div>
           <div class="seg" id="silentFilterCtrl">
             <button type="button" class="seg-btn active" data-val="all" data-i18n="fAll11">All (11)</button>
@@ -379,184 +333,152 @@
           </div>
         </div>
         <div class="table-scroll">
-          <table>
+          <table class="booktabs compact">
             <thead id="silentHead"></thead>
             <tbody id="silentBody"></tbody>
           </table>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 5: MULTI-DIMENSIONAL EXPLORER (P2 SENSITIVITY, P1 SENSITIVITY, MODELS, TURNS, 40 TASKS) -->
-    <section id="explorer" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="sec5Kicker">Section 05 · Interactive Drill-Down Explorer</div>
-          <h2 data-i18n="sec5Title">Phase 2 &amp; Phase 1 Sensitivity, Models, Cumulative Turns &amp; Task Matrix</h2>
-          <p class="section-desc" data-i18n="sec5Desc"></p>
+      <!-- Tab 2: Phase 2 sensitivity (10 slices) -->
+      <div id="tab-p2sens" role="tabpanel" aria-labelledby="tab-btn-p2sens" class="tab-pane">
+        <h3 class="fig-head" data-i18n="p2SensTitle">Second-study sensitivity checks (10 slices)</h3>
+        <p class="fig-sub" data-i18n="p2SensSub"></p>
+        <div class="table-scroll">
+          <table class="booktabs compact">
+            <thead id="p2SensHead"></thead>
+            <tbody id="p2SensBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="tab-bar" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="p2sens" data-i18n="tabP2Sens">Phase 2 Sensitivity (10)</button>
-          <button type="button" class="tab-btn" data-tab="sensitivity" data-i18n="tabSens">Phase 1 Sensitivity &amp; Severity</button>
-          <button type="button" class="tab-btn" data-tab="models" data-i18n="tabModels">6 Local Models</button>
-          <button type="button" class="tab-btn" data-tab="turns" data-i18n="tabTurns">4 Cumulative Turns</button>
-          <button type="button" class="tab-btn" data-tab="tasks" data-i18n="tabTasks">Phase 1 40-Task Matrix</button>
+      <!-- Tab 3: Phase 1 sensitivity & severity -->
+      <div id="tab-sensitivity" role="tabpanel" aria-labelledby="tab-btn-sensitivity" class="tab-pane">
+        <h3 class="fig-head" data-i18n="sensTableTitle">First-study detection at k = 3 across sensitivity slices</h3>
+        <p class="fig-sub" data-i18n="sensTableSub"></p>
+        <div class="table-scroll" style="margin-bottom: 20px;">
+          <table class="booktabs compact">
+            <thead id="sensHead"></thead>
+            <tbody id="sensBody"></tbody>
+          </table>
         </div>
-
-        <div id="tab-p2sens" class="tab-pane active">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="p2SensTitle">Phase 2 Secondary Sensitivity Checks (p2_sensitivity.py · 10 Slices)</h3>
-              <p class="panel-note" data-i18n="p2SensSub"></p>
-            </div>
+        <div class="split-2">
+          <div class="col">
+            <h4 class="fig-head" id="sensDetailTitle"></h4>
+            <p class="fig-sub" id="sensDetailSub"></p>
+            <div id="sensMiniBars" class="method-bars"></div>
           </div>
-          <div class="table-scroll">
-            <table>
-              <thead id="p2SensHead"></thead>
-              <tbody id="p2SensBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="tab-sensitivity" class="tab-pane">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="sensTableTitle">Detection at k = 3 Across Sensitivity &amp; Post-Hoc Diagnostic Slices</h3>
-              <p class="panel-note" data-i18n="sensTableSub"></p>
-            </div>
-          </div>
-          <div class="table-scroll" style="margin-bottom:16px;">
-            <table>
-              <thead id="sensHead"></thead>
-              <tbody id="sensBody"></tbody>
-            </table>
-          </div>
-          <div class="grid-2">
-            <div style="border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; background:var(--surface-tint);">
-              <h4 class="panel-title" id="sensDetailTitle"></h4>
-              <p class="panel-note" id="sensDetailSub" style="margin-bottom:12px;"></p>
-              <div id="sensMiniBars" class="method-bars"></div>
-            </div>
-            <div style="border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; background:var(--surface-tint);">
-              <div class="panel-title-row" style="margin-bottom:6px;">
-                <div>
-                  <h4 class="panel-title" data-i18n="sevTitle">Loss Severity Distribution (Phase 1, n = 167)</h4>
-                  <p class="panel-note" data-i18n="sevSub"></p>
-                </div>
-                <div class="legend" id="sevLegend"></div>
+          <div class="col">
+            <div class="fig-row">
+              <div>
+                <h4 class="fig-head" data-i18n="sevTitle">Loss severity distribution (first study, n = 167)</h4>
+                <p class="fig-sub" data-i18n="sevSub">A regression broke a median of nine checks. In 78 of 167 cases, it broke at least ten.</p>
               </div>
-              <div class="chart-wrap" id="severityChart"></div>
+              <div class="legend" id="sevLegend"></div>
             </div>
+            <div class="chart-wrap" id="severityChart"></div>
           </div>
         </div>
+      </div>
 
-        <div id="tab-models" class="tab-pane">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="modelsChartTitle">Regression Rate &amp; Summary by Quantized Checkpoint</h3>
-              <p class="panel-note" data-i18n="modelsChartSub"></p>
-            </div>
-            <div class="seg" id="modelStratumCtrl">
-              <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">P1 All (40)</button>
-              <button type="button" class="seg-btn" data-val="development" data-i18n="strDev">P1 Dev (16)</button>
-              <button type="button" class="seg-btn" data-val="holdout" data-i18n="strHold">P1 Holdout (24)</button>
-              <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2Short">P2 Chain (60)</button>
-            </div>
+      <!-- Tab 4: 6 local models -->
+      <div id="tab-models" role="tabpanel" aria-labelledby="tab-btn-models" class="tab-pane">
+        <div class="fig-row">
+          <div>
+            <h3 class="fig-head" data-i18n="modelsChartTitle">Outcomes by local quantized model</h3>
+            <p class="fig-sub" data-i18n="modelsChartSub"></p>
           </div>
-          <div class="chart-wrap" id="modelsChart" style="margin-bottom:14px;"></div>
-          <div class="table-scroll">
-            <table>
-              <thead id="modelsHead"></thead>
-              <tbody id="modelsBody"></tbody>
-            </table>
+          <div class="seg" id="modelStratumCtrl">
+            <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">First 40 tasks</button>
+            <button type="button" class="seg-btn" data-val="development" data-i18n="strDev">Dev (16)</button>
+            <button type="button" class="seg-btn" data-val="holdout" data-i18n="strHold">Holdout (24)</button>
+            <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2Short">Second 60 chain</button>
           </div>
         </div>
+        <div class="chart-wrap" id="modelsChart" style="margin-bottom: 18px;"></div>
+        <div class="table-scroll">
+          <table class="booktabs compact">
+            <thead id="modelsHead"></thead>
+            <tbody id="modelsBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        <div id="tab-turns" class="tab-pane">
-          <div class="panel-title-row">
-            <div>
-              <h3 class="panel-title" data-i18n="turnsChartTitle">How Regressions &amp; Prior History Evolve Across Turns 1 → 4</h3>
-              <p class="panel-note" data-i18n="turnsChartSub"></p>
-            </div>
-            <div class="seg" id="turnStratumCtrl">
-              <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">P1 All (40)</button>
-              <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2Short">P2 Chain (60)</button>
-            </div>
+      <!-- Tab 5: 4 turns -->
+      <div id="tab-turns" role="tabpanel" aria-labelledby="tab-btn-turns" class="tab-pane">
+        <div class="fig-row">
+          <div>
+            <h3 class="fig-head" data-i18n="turnsChartTitle">Regressions across turns 1 to 4</h3>
+            <p class="fig-sub" data-i18n="turnsChartSub"></p>
           </div>
-          <div class="chart-wrap" id="turnsChart" style="margin-bottom:14px;"></div>
-          <div class="table-scroll">
-            <table>
-              <thead id="turnsHead"></thead>
-              <tbody id="turnsBody"></tbody>
-            </table>
+          <div class="seg" id="turnStratumCtrl">
+            <button type="button" class="seg-btn active" data-val="all" data-i18n="strAll">First 40 tasks</button>
+            <button type="button" class="seg-btn" data-val="phase2" data-i18n="strP2Short">Second 60 chain</button>
           </div>
         </div>
+        <div class="chart-wrap" id="turnsChart" style="margin-bottom: 18px;"></div>
+        <div class="table-scroll">
+          <table class="booktabs compact">
+            <thead id="turnsHead"></thead>
+            <tbody id="turnsBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        <div id="tab-tasks" class="tab-pane">
-          <div class="control-bar" style="margin-bottom:10px;">
-            <div class="control-group">
-              <span class="control-label" data-i18n="lblFilter">Filter</span>
-              <div class="seg" id="taskFilterCtrl">
-                <button type="button" class="seg-btn active" data-val="all" data-i18n="tfAll">All 40</button>
-                <button type="button" class="seg-btn" data-val="development" data-i18n="tfDev">Dev (16)</button>
-                <button type="button" class="seg-btn" data-val="holdout" data-i18n="tfHold">Holdout (24)</button>
-                <button type="button" class="seg-btn" data-val="silent" data-i18n="tfSilent">Has Silent</button>
-                <button type="button" class="seg-btn" data-val="zero" data-i18n="tfZero">Zero Reg (3)</button>
-              </div>
-            </div>
-            <div class="control-group">
-              <span class="control-label" data-i18n="lblSort">Sort</span>
-              <div class="seg" id="taskSortCtrl">
-                <button type="button" class="seg-btn active" data-val="reg" data-i18n="tsReg">Most Regressions</button>
-                <button type="button" class="seg-btn" data-val="name" data-i18n="tsName">Task Name A–Z</button>
-              </div>
+      <!-- Tab 6: 40-task matrix -->
+      <div id="tab-tasks" role="tabpanel" aria-labelledby="tab-btn-tasks" class="tab-pane">
+        <div class="control-row">
+          <div class="control-group">
+            <span class="control-label" data-i18n="lblFilter">Filter</span>
+            <div class="seg" id="taskFilterCtrl">
+              <button type="button" class="seg-btn active" data-val="all" data-i18n="tfAll">All 40</button>
+              <button type="button" class="seg-btn" data-val="development" data-i18n="tfDev">Dev (16)</button>
+              <button type="button" class="seg-btn" data-val="holdout" data-i18n="tfHold">Holdout (24)</button>
+              <button type="button" class="seg-btn" data-val="silent" data-i18n="tfSilent">Has silent</button>
+              <button type="button" class="seg-btn" data-val="zero" data-i18n="tfZero">Zero reg (3)</button>
             </div>
           </div>
-          <div class="panel-note" style="margin-bottom:10px;" data-i18n="taskMatrixLegend"></div>
-          <div class="heatmap-grid" id="taskHeatmap"></div>
-          <div class="task-detail-box" id="taskDetailBox"></div>
+          <div class="control-group">
+            <span class="control-label" data-i18n="lblSort">Sort</span>
+            <div class="seg" id="taskSortCtrl">
+              <button type="button" class="seg-btn active" data-val="reg" data-i18n="tsReg">Most regressions</button>
+              <button type="button" class="seg-btn" data-val="name" data-i18n="tsName">By name</button>
+            </div>
+          </div>
         </div>
+        <p class="fig-sub" data-i18n="taskMatrixLegend">Models run from Qwen3-4B to Qwen3-14B in the order shown. Each number counts regressions over four turns. A dark border marks a regression that passed all new tests. Select a task to see its edits.</p>
+        <div class="heatmap-grid" id="taskHeatmap"></div>
+        <div class="task-detail-box" id="taskDetailBox"></div>
       </div>
     </section>
 
-    <!-- SECTION 6: PROTOCOL, REPRODUCIBILITY & EXPLICIT NON-CLAIMS -->
-    <section id="protocol" class="section">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker" data-i18n="sec6Kicker">Section 06 · Protocol, Byte-for-Byte Verification &amp; Scope Boundaries</div>
-          <h2 data-i18n="sec6Title">Cumulative Record (4,896 Answers), 75 Tests / 35 Replicated Files &amp; Explicit Non-Claims</h2>
-          <p class="section-desc" data-i18n="sec6Desc"></p>
-        </div>
+    <section id="protocol" class="section method-sec">
+      <div class="sec-header">
+        <h2 data-i18n="secMethodTitle">How we tested</h2>
       </div>
-
-      <div class="protocol-grid">
-        <div class="info-card">
-          <h3 data-i18n="protoCard1Title">Cumulative Sample Accounting &amp; Local Stack</h3>
-          <ul id="protoCard1List"></ul>
-        </div>
-        <div class="info-card">
-          <h3 data-i18n="protoCard2Title">Byte-for-Byte Replay &amp; Transfer Correction</h3>
-          <ul id="protoCard2List"></ul>
-        </div>
-        <div class="info-card caution-card">
-          <h3 data-i18n="protoCard3Title">Explicit Non-Claims &amp; Human Review Boundary</h3>
-          <ul id="protoCard3List"></ul>
-        </div>
+      <div class="split-2">
+        <div class="col method-col" id="methodLeft"></div>
+        <div class="col method-col" id="methodRight"></div>
       </div>
     </section>
 
     <footer class="footer">
-      <div data-i18n="footerLeft"></div>
-      <div class="mono" data-i18n="footerRight"></div>
+      <span data-i18n="footerLeft">Retain · Python code editing</span>
+      <span class="footer-links">
+        <a href="retain-technical-report.pdf" data-copy="report">Report</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a id="footerBriefHtml" href="brief-en.html" data-i18n="footerHtmlLbl">Printable brief</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a id="footerBriefMd" href="brief-en.md" data-i18n="footerMdLbl">Markdown</a>
+      </span>
     </footer>
   </main>
 
   <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
 
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="study-data.js"></script>
+  <script src="findings.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

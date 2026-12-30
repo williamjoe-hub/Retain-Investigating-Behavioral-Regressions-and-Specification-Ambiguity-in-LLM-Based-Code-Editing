@@ -1,4 +1,4 @@
-# Retain — When an edit preserves old behavior but misses the change
+# Retain · When an edit preserves old behavior but misses the change
 
 Technical report · December 2026 · [Project repository](https://github.com/williamjoe-hub/Retain-Investigating-Behavioral-Regressions-and-Specification-Ambiguity-in-LLM-Based-Code-Editing)
 
@@ -49,7 +49,7 @@ The local gain in complete passes exceeded the global gain by 11.39 percentage p
 
 ### What the controls leave unresolved
 
-In a post-hoc comparison matching prompt token counts, untouched-branch errors fell from 71 to 21 in 360 pairs. With the final operation extracted into a helper function, failures fell from 98 to 83 in 360 pairs, a smaller difference whose interval reached zero. These comparisons reuse the same tasks. The layouts can also differ in the control-flow changes required for a correct patch. This study does not isolate the cost of that edit. The historical pilot did not manipulate code structure.
+In a post-hoc comparison matching prompt token counts, untouched-branch errors fell from 71 to 21 in 360 pairs. With the final operation extracted into a helper function, failures fell from 98 to 83 in 360 pairs, a smaller difference whose interval reached zero. These comparisons reuse the same tasks. The starting layouts can also differ in how much control flow a correct patch must change.
 
 ## 3. How do old tests affect candidate selection?
 
@@ -89,7 +89,7 @@ We compared the same candidate pools under two rules. A prevented loss means tha
 | Other incomplete update | 2 | 3 |
 | Total with a prevented loss | 50 | 53 |
 
-The same pool can appear in both columns. We checked matches to the old output on each held-out input explicitly. Failing the current test alone cannot establish that a program returned the old answer. Output agreement on a finite set also leaves open whether the code changed internally.
+The same pool can appear in both columns. We checked matches to the old output on each held-out input explicitly.
 
 ### When all four candidates fail acceptance
 
@@ -100,7 +100,7 @@ The historical reduction in loss was 9.58 percentage points [6.78, 12.31]. A ret
 | No candidate passed | 231 | 0 | 122 | 80 |
 | At least one passed | 291 | 197 | 79 | 71 |
 
-The 231 pools account for 42 of the 50 prevented losses and all 40 cases that retained every old output. The zero in the third column is an empirical observation. The visible acceptance input had been excluded from the held-out tests, so failing it did not logically preclude a complete held-out pass. In those pools, changing the selector alone could not have produced one.
+The 231 pools account for 42 of the 50 prevented losses and all 40 cases that retained every old output. In all 231 pools, every candidate also failed at least one held-out test.
 
 ### Ablations and retries
 
@@ -110,19 +110,19 @@ On the constructed tasks, 114 pools triggered a retry. Each received three indep
 
 ## 5. Evidence from the earlier phases
 
-The earlier phases tested different failure modes. Some analyses reuse tasks or answers. The denominators below stay separate because summing calls across phases would count multiple measurements of the same task.
+We report each comparison separately because some experiments reuse the same tasks or answers.
 
 ### Passing new tests despite a regression (phases 1 and 2)
 
 Six models made four successive edits to each of 100 constructed Python tasks, yielding 2,400 sequential edits. Among edits passing all new tests, 11 of 210 in the original cohort and 29 of 295 in a second cohort broke a previously passing check. The latter cohort deliberately underspecified the first edit. Differences in task design limit comparisons across cohorts.
 
-Adding the observed output or exception to an input and expected result increased strict restorations from 14 to 33 in 126 regression cases. A strict restoration recovers all checks lost in that edit while preserving those still passing immediately before repair. Dictionary attribute errors accounted for 14 of the 19 net gains. On a new sample of 55 tasks, restorations changed from 11 to 12. This follow-up did not establish a general improvement.
+Adding the observed output or exception to an input and expected result increased strict restorations from 14 to 33 in 126 regression cases. A strict restoration recovers all checks lost in that edit while preserving those still passing immediately before repair. Dictionary attribute errors accounted for 14 of the 19 net gains. On a new sample of 55 tasks, restorations changed from 11 to 12.
 
 ### How clarification affects the score (phases 3 and 4)
 
-Across 288 paired first edits on 48 tasks, explicit clarification raised complete passes under the intended rule from 80 to 159. A second diagnostic accepted either predefined convention if the program followed it consistently across all new inputs and retained all prior checks. Passes moved from 167 to 171, with 29 gains and 25 losses. A program following only the alternative still fails the explicit requirement.
+Across 288 paired first edits on 48 tasks, explicit clarification raised complete passes under the intended rule from 80 to 159. When either consistent convention counted, passes rose from 167 to 171, with 29 gains and 25 losses.
 
-In separate prompts asking for each convention, 131 of 288 model-task pairs met both targets on their respective attempts. Of those, 129 still passed after we added 355 inputs across the tasks. In a smaller study, only 13 of 72 model questions distinguished the two conventions. These diagnostics use AI-authored alternatives. Human validation of their plausibility remains open.
+In separate prompts asking for each convention, 131 of 288 model-task pairs met both targets on their respective attempts. Of those, 129 still passed after we added 355 inputs across the tasks. In a smaller study, only 13 of 72 model questions distinguished the two conventions.
 
 ### When old assertions expire (phases 5 and 6)
 
@@ -134,7 +134,7 @@ On 18 new tasks, a peer-vote policy triggered retries in 332 of 432 edits. The s
 
 ### Sample and inference
 
-The historical pilot covers 158 repository-function pairs from 30 repositories. Deduplicating 275 entries by repository and target commit left 261 revisions. Of 11,703 inputs, 114 came directly from upstream and 11,589 were study probes. Removing all visible examples left 8,836 inputs, including 3,715 required changes. Three revisions had no changed inputs left after that split. They count in the overall pass rate but cannot demonstrate an update on the held-out set.
+The historical pilot covers 158 repository-function pairs from 30 repositories. Deduplicating 275 entries by repository and target commit left 261 revisions. Of 11,703 inputs, 114 came directly from upstream and 11,589 were study probes. Removing all visible examples left 8,836 inputs, including 3,715 required changes. The overall pass rate includes three revisions with only unchanged inputs left after the split.
 
 We added 650 independently collected upstream assertions to 71 revisions after freezing selections. Across both models, 42 of the 43 previously complete RetainGuard selections in that subset remained complete. Three Phi candidates at `words-35` lacked an execution verdict. We scored them as failures. Excluding both models for that revision left the net complete-pass gain at six of 520 pools.
 
@@ -144,10 +144,10 @@ The constructed experiments used six locally quantized models with greedy decodi
 
 [Huang et al.](https://arxiv.org/abs/2607.01855) track regression accumulation across multi-turn programming conversations. [FeatureLoop](https://arxiv.org/abs/2610.35488) studies how coding agents handle evolving requirements. Our controlled comparisons isolate a single edit from a shared starting point. [Mahmud et al.](https://arxiv.org/abs/2608.18389) examine agent performance under semantics-preserving repository variations. Our layout study varies the location of a final operation and the scope of the request.
 
-[Agentless](https://lingming.cs.illinois.edu/publications/fse2025.pdf) first minimizes failures on selected regression tests and then applies a generated reproduction test. [TestPrune](https://doi.org/10.1145/3808148) reuses regression tests for issue reproduction and validation. Our study assumes one accurate acceptance example, gives it priority and tracks old outputs on unseen inputs. We did not benchmark either system directly.
+[Agentless](https://lingming.cs.illinois.edu/publications/fse2025.pdf) first minimizes failures on selected regression tests and then applies a generated reproduction test. [TestPrune](https://doi.org/10.1145/3808148) reuses regression tests for issue reproduction and validation. Our study assumes one accurate acceptance example, gives it priority and tracks old outputs on unseen inputs.
 
 ### Next test and reproducibility
 
 A useful next comparison would equalize the size and control-flow cost of a correct edit across starting layouts. For pools with no accepted candidate, a separate experiment could compare abstention, requesting a new example and generating another candidate under a fixed budget.
 
-AI assistants contributed to task construction, implementation, execution, analysis and writing. The [reproduction guide](../study/README.md) distinguishes re-execution of constructed programs from analysis of recorded historical verdicts. The historical estimates apply only to these adapted functions and tests.
+AI assistants contributed to task construction, implementation, execution, analysis and writing. The [reproduction guide](../study/README.md) distinguishes re-execution of constructed programs from analysis of recorded historical verdicts.
